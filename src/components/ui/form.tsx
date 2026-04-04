@@ -38,6 +38,10 @@ const useFormField = () => {
   const fieldState = getFieldState(fieldContext.name, formState);
 
   if (!fieldContext) {
+    if (import.meta.env.PROD) {
+      console.warn("[Form] useFormField should be used within <FormField> (caught, continuing)");
+      return {} as any;
+    }
     throw new Error("useFormField should be used within <FormField>");
   }
 

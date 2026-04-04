@@ -1,80 +1,173 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
-import { Database, Cloud, Smartphone, ShieldCheck, Workflow, Settings, ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight, Wrench } from "lucide-react";
 import servicesImage from "@/assets/services-image.jpg";
+import { useSectionNavigation } from "@/hooks/useSectionNavigation";
+import { Button } from "@/components/ui/button";
+import { services } from "@/data/services";
 
-const services = [
-  { icon: Database, title: "Data Engineering Services", points: ["Create scalable data pipelines and analytics platforms", "Turn data into actionable insights for better decisions"] },
-  { icon: Cloud, title: "Cloud Consulting Services", points: ["Modernize infrastructure with cloud-native solutions", "Improve scalability, security, and performance"] },
-  { icon: Smartphone, title: "Web and Mobile App Development", points: ["Build modern, high-performing web and mobile applications", "Use frameworks and practices that deliver smooth experiences"] },
-  { icon: ShieldCheck, title: "Quality Assurance Services", points: ["Ensure software quality with comprehensive testing", "Automate processes to reduce errors and speed delivery"] },
-  { icon: Workflow, title: "Salesforce Consulting Services", points: ["Optimize your Salesforce setup with expert guidance", "Customize workflows to match your business needs"] },
-  { icon: Settings, title: "ServiceNow Solutions", points: ["Streamline enterprise workflows efficiently", "Implement and customize ServiceNow for better operations"] },
-];
-
+/**
+ * ServicesSection
+ *
+ * Interactive accordion layout with glassmorphism image column.
+ * Preserves existing toggle UX while upgrading visual presentation.
+ */
 const ServicesSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { navigateToSection } = useSectionNavigation();
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-          Other Technology Services
-        </h2>
-        <p className="text-muted-foreground mb-12 max-w-2xl">
-          We help businesses solve technology challenges beyond AI by delivering services that improve efficiency, reliability, and outcomes.
-        </p>
-        <motion.div className="grid lg:grid-cols-2 gap-12 items-start" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-          <motion.div className="hidden lg:block rounded-2xl overflow-hidden" variants={fadeIn}>
-            <img
-              src={servicesImage}
-              alt="Technology Services"
-              width={640}
-              height={800}
-              loading="lazy"
-              className="w-full h-[500px] object-cover rounded-2xl"
-            />
+    <section className="relative py-32 overflow-hidden" aria-labelledby="services-heading">
+      {/* Ambient background */}
+      <div className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
+      {/* Grid pattern */}
+      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
+           style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "32px 32px" }}
+           aria-hidden="true"
+      />
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          className="mb-16"
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+        >
+          <motion.div
+            variants={fadeIn}
+            className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase mb-6 border border-primary/20 backdrop-blur-sm"
+          >
+            <Wrench className="w-3.5 h-3.5" />
+            Beyond AI
           </motion.div>
+
+          <motion.h2
+            id="services-heading"
+            variants={fadeIn}
+            className="text-4xl md:text-5xl font-black tracking-tighter mb-4"
+          >
+            Technology <span className="text-primary italic">Services</span>
+          </motion.h2>
+
+          <motion.p
+            variants={fadeIn}
+            className="text-lg text-muted-foreground max-w-2xl leading-relaxed"
+          >
+            We help businesses solve technology challenges beyond AI by delivering
+            services that improve efficiency, reliability, and outcomes.
+          </motion.p>
+        </motion.div>
+
+        {/* Content Grid */}
+        <motion.div
+          className="grid lg:grid-cols-2 gap-16 items-start"
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+        >
+          {/* Image Column */}
+          <motion.div className="hidden lg:block relative" variants={fadeIn}>
+            <div className="absolute -inset-4 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 rounded-[2.5rem] blur-2xl opacity-60 pointer-events-none" aria-hidden="true" />
+            <div className="relative glass-card rounded-[2rem] p-3 group">
+              <div className="rounded-[1.5rem] overflow-hidden">
+                <img
+                  src={servicesImage}
+                  alt="Technology services — cloud and data engineering"
+                  loading="lazy"
+                  className="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              {/* Service count badge */}
+              <div className="absolute -bottom-5 -left-5 glass-card rounded-2xl px-5 py-3 flex items-center gap-3 shadow-2xl">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <span className="text-primary font-black text-sm">{services.length}</span>
+                </div>
+                <span className="text-xs font-black uppercase tracking-widest text-foreground">Services</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Accordion Column */}
           <motion.div className="space-y-3" variants={fadeIn}>
             {services.map((service, i) => (
-              <motion.div
+              <div
                 key={i}
-                className="border border-border rounded-xl overflow-hidden"
-                variants={fadeIn}
+                className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
+                  openIndex === i
+                    ? "border-primary/30 shadow-xl shadow-primary/5 bg-white/80 dark:bg-slate-900/80"
+                    : "border-border/40 hover:border-primary/20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm"
+                }`}
               >
                 <button
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  className="w-full flex items-center justify-between p-5 text-left hover:bg-secondary/50 transition-colors"
+                  className={`w-full flex items-center justify-between p-5 text-left transition-colors duration-300 ${
+                    openIndex === i ? "bg-primary/5" : "hover:bg-primary/[0.02]"
+                  }`}
+                  aria-expanded={openIndex === i}
+                  aria-controls={`service-content-${i}`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-orange-light flex items-center justify-center shrink-0">
-                      <service.icon className="w-5 h-5 text-primary" />
+                  <div className="flex items-center gap-4">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      openIndex === i
+                        ? "bg-primary text-white shadow-lg shadow-primary/30 scale-110"
+                        : "bg-primary/10 text-primary"
+                    }`} aria-hidden="true">
+                      <service.icon className="w-5 h-5" />
                     </div>
-                    <span className="font-semibold text-foreground">{service.title}</span>
+                    <span className={`font-bold transition-colors duration-300 ${
+                      openIndex === i ? "text-foreground" : "text-muted-foreground"
+                    }`}>
+                      {service.title}
+                    </span>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-muted-foreground transition-transform ${
-                      openIndex === i ? "rotate-180" : ""
+                    className={`w-5 h-5 transition-all duration-300 shrink-0 ${
+                      openIndex === i ? "rotate-180 text-primary" : "text-muted-foreground/50"
                     }`}
+                    aria-hidden="true"
                   />
                 </button>
-                {openIndex === i && (
-                  <div className="px-5 pb-5 pt-0">
-                    <ul className="space-y-2 ml-13">
-                      {service.points.map((point, j) => (
-                        <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                    <a href="#" className="text-primary text-sm font-semibold mt-3 inline-block hover:underline ml-13">
-                      Learn More →
-                    </a>
-                  </div>
-                )}
-              </motion.div>
+
+                <AnimatePresence initial={false}>
+                  {openIndex === i && (
+                    <motion.div
+                      id={`service-content-${i}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-6 pt-2">
+                        <ul className="space-y-3 ml-[3.75rem]">
+                          {service.points.map((point, j) => (
+                            <li key={j} className="text-sm text-muted-foreground flex items-start gap-3">
+                              <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-1.5 shrink-0" aria-hidden="true" />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="ml-[3.75rem] mt-5">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigateToSection("contact")}
+                            className="text-primary font-bold hover:text-primary hover:bg-primary/5 rounded-full px-0 group/btn"
+                          >
+                            Learn More
+                            <ArrowRight className="ml-1.5 w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             ))}
           </motion.div>
         </motion.div>
@@ -84,3 +177,4 @@ const ServicesSection = () => {
 };
 
 export default ServicesSection;
+

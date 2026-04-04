@@ -1,65 +1,111 @@
 import teamImage from "@/assets/team-image.jpg";
 import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
+import { ContactForm } from "./ContactForm";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Mail, Users } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
+/**
+ * CTASection
+ * 
+ * Final conversion block featuring a dual-purpose layout 
+ * for both client acquisition and talent recruitment.
+ */
 const CTASection = () => {
   return (
-    <section className="py-20 bg-background" id="contact">
-      <motion.div className="container mx-auto grid md:grid-cols-2 gap-8" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-        {/* Build CTA */}
-        <motion.div className="bg-section-dark text-section-dark-foreground rounded-2xl p-10 relative overflow-hidden" variants={fadeIn}>
-          <div className="absolute top-0 right-0 w-40 h-40 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-          <div className="relative z-10">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              Build Your Next Solution With Us
-            </h3>
-            <p className="text-section-dark-foreground/70 mb-8">
-              Collaborate with our experts to design and deliver scalable software solutions that accelerate your business growth.
-            </p>
-            <a
-              href="#"
-              className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity"
-            >
-              Schedule a Consultation
-            </a>
-          </div>
+    <section className="py-32 bg-background relative overflow-hidden" id="contact" aria-labelledby="cta-heading">
+      {/* Background Flow Element */}
+      <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[120%] h-64 bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <motion.div 
+          className="text-center mb-20" 
+          variants={stagger} 
+          initial="hidden" 
+          whileInView="show" 
+          viewport={{ once: true }}
+        >
+          <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-6">
+            Contact Engineering
+          </motion.div>
+          <motion.h2
+            id="cta-heading"
+            className="text-4xl md:text-6xl font-black text-foreground mb-6 tracking-tighter"
+            variants={fadeIn}
+          >
+            Ready to <span className="text-primary italic">Transform</span> <br /> Your Business?
+          </motion.h2>
+          <motion.p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed" variants={fadeIn}>
+            Join the forward-thinking organizations building their future on our 
+            dependable AI infrastructure. Let's start the conversation.
+          </motion.p>
         </motion.div>
 
-        {/* Join Team CTA */}
-        <motion.div className="relative rounded-2xl overflow-hidden min-h-[320px]" variants={fadeIn}>
-          <img
-            src={teamImage}
-            alt="Join Our Team"
-            width={800}
-            height={512}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-foreground/20"></div>
-          <div className="relative z-10 h-full flex flex-col justify-end p-10">
-            <h3 className="text-2xl md:text-3xl font-bold text-primary-foreground mb-3">
-              Join Our Team
-            </h3>
-            <p className="text-primary-foreground/80 mb-6 text-sm">
-              Be part of a high-performing team that solves complex challenges and shapes the future of technology.
-            </p>
-            <div className="flex gap-3 flex-wrap">
-              <a
-                href="#"
-                className="inline-block bg-primary text-primary-foreground px-5 py-2.5 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity"
-              >
-                See Open Roles
-              </a>
-              <a
-                href="#"
-                className="inline-block border border-primary-foreground/40 text-primary-foreground px-5 py-2.5 rounded-md font-semibold text-sm hover:bg-primary-foreground/10 transition-colors"
-              >
-                Explore Life@ValuStrat
-              </a>
+        <motion.div 
+          className="grid lg:grid-cols-2 gap-12 items-stretch" 
+          variants={stagger} 
+          initial="hidden" 
+          whileInView="show" 
+          viewport={{ once: true }}
+        >
+          {/* Contact Form Container - Provided dark wrapper */}
+          <motion.div variants={fadeIn} className="relative rounded-[2.5rem] overflow-hidden group shadow-2xl bg-section-dark text-white p-8 md:p-12 border border-border/10">
+             <div className="absolute top-0 right-0 w-40 h-40 bg-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" aria-hidden="true"></div>
+            <div className="relative z-10">
+              <ContactForm />
             </div>
-          </div>
+          </motion.div>
+
+          {/* Join Team / Recruitment Block */}
+          <motion.div className="relative rounded-[2.5rem] overflow-hidden group shadow-2xl" variants={fadeIn}>
+            <img
+              src={teamImage}
+              alt={`${siteConfig.name} team collaborating`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+            
+            <div className="relative z-10 h-full flex flex-col justify-end p-12 space-y-8">
+              <div className="glass-card p-8 rounded-3xl border-white/10 backdrop-blur-xl">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="p-2 bg-primary/20 rounded-lg">
+                    <Users className="text-primary w-6 h-6" />
+                  </div>
+                  <h3 className="text-2xl font-black text-white">Join Our Team</h3>
+                </div>
+                <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                  Be part of a high-performing group of engineers and researchers solving 
+                  complex challenges and shaping the future of industrial AI.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button 
+                    asChild
+                    variant="default"
+                    className="rounded-full h-12 px-8 font-bold bg-primary text-white group"
+                  >
+                    <a href={`mailto:${siteConfig.careersEmail}`}>
+                      SEE OPEN ROLES
+                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </a>
+                  </Button>
+                  <Button 
+                    asChild
+                    variant="outline"
+                    className="rounded-full h-12 px-8 font-bold text-white border-white/20 hover:bg-white/10"
+                  >
+                    <a href={`mailto:${siteConfig.careersEmail}`}>
+                      OUR CULTURE
+                      <Mail className="ml-2 w-4 h-4" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 };

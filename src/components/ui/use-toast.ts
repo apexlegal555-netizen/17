@@ -1,3 +1,2 @@
-import { useToast, toast } from "@/hooks/use-toast";
-
-export { useToast, toast };
+// Re-export from canonical location to avoid import confusion
+export { useToast, toast } from "@/hooks/use-toast";

@@ -1,30 +1,87 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
+import { defineConfig, loadEnv } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  base: process.env.VITE_BASE_URL || "/", // Use "/" for Vercel, environment variable for other deploys
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    base: env.VITE_BASE_URL || "/",
+
+    server: {
+      host: "::",
+      port: 5173, // Aligned with playwright.config.ts baseURL
+      hmr: {
+        overlay: false,
+      },
     },
-  },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+
+    plugins: [react(), tailwindcss()],
+
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+      dedupe: [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+      ],
     },
-    dedupe: [
-      "react",
-      "react-dom",
-      "react/jsx-runtime",
-      "react/jsx-dev-runtime",
-      "@tanstack/react-query",
-      "@tanstack/query-core",
-    ],
-  },
-}));
+
+    build: {
+      // Target modern browsers for smaller output
+      target: "es2020",
+      // Warn on chunks > 500kb
+      chunkSizeWarningLimit: 500,
+      rollupOptions: {
+        output: {
+          // Manual chunk splitting for optimal caching
+          manualChunks: (id: string) => {
+            if (id.includes("node_modules")) {
+              if (
+                id.includes("react") ||
+                id.includes("react-dom") ||
+                id.includes("react-router")
+              ) {
+                return "vendor-react";
+              }
+              if (id.includes("framer-motion")) {
+                return "vendor-motion";
+              }
+              if (id.includes("@radix-ui")) {
+                return "vendor-radix";
+              }
+              if (
+                id.includes("react-hook-form") ||
+                id.includes("@hookform") ||
+                id.includes("zod")
+              ) {
+                return "vendor-forms";
+              }
+              if (id.includes("lucide-react")) {
+                return "vendor-icons";
+              }
+            }
+          },
+        },
+      },
+      // Enable source maps for production debugging (disable if bundle size is critical)
+      sourcemap: false,
+      // Minify with esbuild (default, fastest)
+      minify: "esbuild",
+    },
+
+    // Optimize deps pre-bundling
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "framer-motion",
+      ],
+    },
+  };
+});

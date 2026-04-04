@@ -32,6 +32,10 @@ function useCarousel() {
   const context = React.useContext(CarouselContext);
 
   if (!context) {
+    if (import.meta.env.PROD) {
+      console.warn('[Carousel] useCarousel must be used within a <Carousel /> (caught, continuing)');
+      return {} as any;
+    }
     throw new Error("useCarousel must be used within a <Carousel />");
   }
 

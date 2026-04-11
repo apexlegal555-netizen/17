@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Wrench } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
+import ParallaxSection from "@/components/ParallaxSection";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/data/site";
 import { useSEO } from "@/hooks/useSEO";
@@ -32,6 +33,7 @@ export default function ServicesPage() {
           aria-hidden="true"
         />
 
+        <ParallaxSection>
         <div className="container mx-auto px-6 relative z-10">
           {/* Header */}
           <motion.div
@@ -161,6 +163,7 @@ export default function ServicesPage() {
             </div>
           </motion.div>
         </div>
+        </ParallaxSection>
     </PageLayout>
   );
 }

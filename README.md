@@ -147,89 +147,56 @@ cp .env.example .env
 | `VITE_CONTACT_API_URL` | Endpoint for contact form submissions | Optional |
 | `VITE_BASE_URL` | Base URL for sitemap generation (default: /) | Optional |
 
-## 🚀 Deployment
+## 🆕 Modern Animation & 3D Effects
 
-### Build for Production
+- 3D parallax hero section powered by GSAP and custom canvas (see `Hero3DParallax.tsx`)
+- Parallax reveal effects on all main sections (see `ParallaxSection.tsx`)
+- Animated, tactile UI buttons with 3D transforms
+- All effects are performant and mobile-friendly
+
+## 🏁 Quick Start (Full Workflow)
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/apexlegal555-netizen/valustrat.git
+   cd valustrat
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   # or
+   yarn build
+   ```
+5. Run tests:
+   ```bash
+   npm test
+   # or
+   yarn test
+   ```
+6. Deploy as described above (Vercel/Netlify recommended)
+
+## 🔄 Push to GitHub
+
+To push this codebase to a new GitHub repository:
 
 ```bash
-npm run build
+git remote add origin https://github.com/apexlegal555-netizen/valustrat.git
+git branch -M main
+git push -u origin main
 ```
 
-The optimized build will be in the `dist/` directory.
+---
 
-### Deployment Options
-
-#### Option 1: Static Hosting (Netlify, Vercel, Cloudflare Pages)
-
-1. Connect your repository to the platform
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Environment variables: Set in platform dashboard
-
-#### Option 2: Manual Upload
-
-```bash
-npm run build
-# Upload dist/ contents to your web server
-```
-
-#### Option 3: Docker
-
-```dockerfile
-FROM node:18-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-```
-
-### Post-Deployment Checklist
-
-- [ ] Set up analytics (GA4 or Plausible)
-- [ ] Configure custom domain
-- [ ] Enable HTTPS
-- [ ] Test contact form submission
-- [ ] Verify all pages load correctly
-- [ ] Test mobile responsiveness
-- [ ] Check SEO meta tags
-- [ ] Verify sitemap.xml and robots.txt accessible
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## ♿ Accessibility
-
-This application follows WCAG 2.1 guidelines:
-- Semantic HTML structure
-- ARIA labels and roles
-- Keyboard navigation support
-- Focus management
-- Reduced motion support
-- Color contrast compliance
-
-## 📄 License
-
-Copyright © 2025 ValuStrat. All rights reserved.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📞 Contact
-
-For inquiries, please visit [valustrat.com](https://valustrat.com) or email info@valustrat.com.
+For any questions or support, contact the maintainers or open an issue.

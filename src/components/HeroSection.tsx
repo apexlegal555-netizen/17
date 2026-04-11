@@ -8,6 +8,7 @@ import { heroContent } from "@/data/content";
 import { Button } from "@/components/ui/button";
 import { OptimizedVideo } from "@/components/OptimizedVideo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Hero3DParallax from "./Hero3DParallax";
 
 /** Map stat color tokens to Tailwind class strings */
 const statIconColor: Record<string, string> = {
@@ -58,7 +59,8 @@ const HeroSection = () => {
         Design, deploy, and optimize production AI with disciplined engineering, resilient data pipelines, and enterprise-grade governance.
       </span>
       {/* Background Decorative Element */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+      <Hero3DParallax />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
       
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
@@ -120,7 +122,7 @@ const HeroSection = () => {
 
           {/* Right Column: Visual Element & Floating Cards */}
           <motion.div className="relative flex flex-col items-center lg:items-end" variants={fadeIn}>
-            <div className="relative h-80 w-full max-w-[500px] md:h-[480px]">
+            <div className="relative h-80 w-full max-w-125 md:h-120">
               <div
                 className="absolute -inset-12 rounded-full bg-primary/10 blur-3xl animate-pulse"
                 aria-hidden="true"
@@ -160,91 +162,90 @@ const HeroSection = () => {
                 aria-hidden="true"
               />
 
-              <div className="absolute inset-0 z-20 overflow-hidden rounded-full border-4 border-white shadow-2xl dark:border-slate-800">
-                <OptimizedVideo
-                  mp4Src="/2-4.mp4"
-                  poster={heroImage}
-                  ariaLabel="ValuStrat AI engineering showcase"
-                />
-              </div>
-
-              <div className="absolute inset-x-6 bottom-6 z-30 rounded-2xl border border-white/30 bg-background/75 px-4 py-3 backdrop-blur-md">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">End-to-end delivery</p>
-                <p className="mt-1 text-sm text-foreground/90">From architecture review to secure MLOps rollout.</p>
-              </div>
+			  <div className="absolute inset-0 z-20 overflow-hidden rounded-full border-4 border-white shadow-2xl dark:border-slate-800">
+				<OptimizedVideo
+				  mp4Src="/2-4.mp4"
+				  poster={heroImage}
+				  ariaLabel="ValuStrat AI engineering showcase"
+				/>
+			  </div>
 
               {/* Floating Glassmorphism Hero Stats */}
-              {heroContent.stats.map((stat, idx) => {
-                const Icon = stat.icon;
-                const positions = [
-                  "left-0 top-6 xl:-left-10",
-                  "right-0 top-1/2 -translate-y-1/2 xl:-right-8",
-                  "bottom-4 left-8 xl:left-16",
-                ];
-                const anims = [
-                  { y: [0, -10, 0] },
-                  { y: [0, 10, 0] },
-                  { x: [0, -5, 0] },
-                ];
+              {heroContent.stats
+                .filter((stat) => stat.label !== "Reliability" && stat.label !== "Scale" && stat.label !== "Latency")
+                .map((stat, idx) => {
+                  const Icon = stat.icon;
+                  const positions = [
+                    "left-0 top-6 xl:-left-10",
+                    "right-0 top-1/2 -translate-y-1/2 xl:-right-8",
+                    "bottom-4 left-8 xl:left-16",
+                  ];
+                  const anims = [
+                    { y: [0, -10, 0] },
+                    { y: [0, 10, 0] },
+                    { x: [0, -5, 0] },
+                  ];
 
-                return (
-                  <motion.div
-                    key={idx}
-                    className={`absolute ${positions[idx]} z-30 hidden max-w-[220px] items-center gap-4 rounded-2xl p-4 md:flex glass-card`}
-                    animate={anims[idx]}
-                    transition={{
-                      duration: 4 + idx,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: idx,
-                    }}
-                  >
-                    <div className={`${statBgColor[stat.color]} rounded-lg p-2`}>
-                      <Icon className={`${statIconColor[stat.color]} h-6 w-6`} />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                        {stat.label}
+                  return (
+                    <motion.div
+                      key={idx}
+                      className={`absolute ${positions[idx]} z-30 hidden max-w-55 items-center gap-4 rounded-2xl p-4 md:flex glass-card`}
+                      animate={anims[idx]}
+                      transition={{
+                        duration: 4 + idx,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: idx,
+                      }}
+                    >
+                      <div className={`${statBgColor[stat.color]} rounded-lg p-2`}>
+                        <Icon className={`${statIconColor[stat.color]} h-6 w-6`} />
                       </div>
-                      <div className="text-sm font-bold tracking-tight">
-                        {stat.value}
+                      <div>
+                        <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                          {stat.label}
+                        </div>
+                        <div className="text-sm font-bold tracking-tight">
+                          {stat.value}
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    </motion.div>
+                  );
+                })}
             </div>
 
             <div className="mt-4 grid w-full gap-3 md:hidden">
-              {heroContent.stats.map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <div
-                    key={stat.label}
-                    className="glass-card flex items-center gap-3 rounded-2xl p-4"
-                  >
-                    <div className={`${statBgColor[stat.color]} rounded-lg p-2`}>
-                      <Icon
-                        className={`${statIconColor[stat.color]} h-5 w-5`}
-                      />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                        {stat.label}
+              {heroContent.stats
+                .filter((stat) => stat.label !== "Reliability" && stat.label !== "Scale" && stat.label !== "Latency")
+                .map((stat) => {
+                  const Icon = stat.icon;
+                  return (
+                    <div
+                      key={stat.label}
+                      className="glass-card flex items-center gap-3 rounded-2xl p-4"
+                    >
+                      <div className={`${statBgColor[stat.color]} rounded-lg p-2`}>
+                        <Icon
+                          className={`${statIconColor[stat.color]} h-5 w-5`}
+                        />
                       </div>
-                      <div className="text-sm font-bold tracking-tight">
-                        {stat.value}
+                      <div>
+                        <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                          {stat.label}
+                        </div>
+                        <div className="text-sm font-bold tracking-tight">
+                          {stat.value}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           </motion.div>
         </motion.div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none z-10" aria-hidden="true" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-linear-to-t from-background to-transparent pointer-events-none z-10" aria-hidden="true" />
     </section>
   );
 };

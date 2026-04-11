@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
 import { Users } from "lucide-react";
 import { PageLayout } from "@/components/PageLayout";
+import ParallaxSection from "@/components/ParallaxSection";
 import { pageMetadata } from "@/data/site";
 import { teamMembers } from "@/data/team";
 import { useSEO } from "@/hooks/useSEO";
@@ -23,6 +24,7 @@ export default function TeamPage() {
           aria-hidden="true"
         />
 
+        <ParallaxSection>
         <div className="container mx-auto px-6 relative z-10">
           {/* Header */}
           <motion.div
@@ -90,6 +92,7 @@ export default function TeamPage() {
             ))}
           </motion.div>
         </div>
+        </ParallaxSection>
     </PageLayout>
   );
 }

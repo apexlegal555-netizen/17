@@ -89,7 +89,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/15 shadow-inner">
+        <nav className="hidden lg:flex items-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-full">
           {primaryNavLinks.map((link) => (
             <div
               key={link.label}

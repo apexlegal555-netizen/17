@@ -11,20 +11,20 @@ import { useSEO } from "@/hooks/useSEO";
 
 export default function SectorsPage() {
   const [search, setSearch] = useState("");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const navigate = useNavigate();
   useSEO(pageMetadata.sectors);
 
   const filtered = sectors.filter(
     (s) =>
       s.title.toLowerCase().includes(search.toLowerCase()) ||
-      s.desc.toLowerCase().includes(search.toLowerCase()) ||
-      s.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+      s.desc.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <PageLayout mainClassName="pt-32 pb-24 relative overflow-hidden">
         {/* Ambient background */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[500px] bg-primary/8 blur-[120px] rounded-full pointer-events-none" aria-hidden="true" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-125 bg-primary/8 blur-[120px] rounded-full pointer-events-none" aria-hidden="true" />
         <div
           className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none"
           style={{
@@ -48,23 +48,36 @@ export default function SectorsPage() {
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-6"
             >
               <Building2 className="w-3 h-3" />
-              Industry Verticals
+              30+ Specialized Sectors
             </motion.div>
             <motion.h1
               variants={fadeIn}
               className="text-5xl md:text-7xl font-black tracking-tighter mb-6"
             >
-              AI Across Every{" "}
-              <span className="text-primary italic">Sector</span>
+              Expert Legal{" "}
+              <span className="text-primary italic">Coverage</span>
             </motion.h1>
             <motion.p
               variants={fadeIn}
               className="text-xl text-muted-foreground leading-relaxed"
             >
-              We deploy production-grade AI solutions across 8 major industry
-              verticals, each with domain-specific architectures and proven
-              outcomes.
+              Comprehensive legal expertise across all government sectors and industries, delivering specialized solutions with unmatched professionalism.
             </motion.p>
+
+            <motion.div variants={fadeIn} className="mt-10 grid grid-cols-3 gap-4 text-left">
+              <div className="rounded-2xl border border-border/50 bg-background/70 px-4 py-3">
+                <div className="text-2xl font-black text-foreground">30+</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">Sectors</div>
+              </div>
+              <div className="rounded-2xl border border-border/50 bg-background/70 px-4 py-3">
+                <div className="text-2xl font-black text-foreground">100%</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">Coverage</div>
+              </div>
+              <div className="rounded-2xl border border-border/50 bg-background/70 px-4 py-3">
+                <div className="text-2xl font-black text-foreground">24/7</div>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">Support</div>
+              </div>
+            </motion.div>
           </motion.div>
 
           {/* Search */}
@@ -78,13 +91,52 @@ export default function SectorsPage() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Search sectors or capabilities..."
+                placeholder="Search sectors..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-11 pr-4 h-12 rounded-full border border-border/50 bg-background/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all text-sm"
                 aria-label="Search sectors"
               />
             </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <Button
+                type="button"
+                variant={viewMode === "grid" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("grid")}
+              >
+                Grid
+              </Button>
+              <Button
+                type="button"
+                variant={viewMode === "list" ? "default" : "outline"}
+                size="sm"
+                onClick={() => setViewMode("list")}
+              >
+                List
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearch("");
+                  setViewMode("grid");
+                }}
+              >
+                Revert to Original
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeIn}
+            initial="hidden"
+            animate="show"
+            className="text-center mb-10"
+          >
+            <h2 className="text-2xl md:text-3xl font-black text-foreground">All Sectors</h2>
+            <p className="text-sm text-muted-foreground mt-2">Explore our comprehensive sector coverage</p>
           </motion.div>
 
           {/* Sectors Grid */}
@@ -99,7 +151,11 @@ export default function SectorsPage() {
             </motion.div>
           ) : (
             <motion.div
-              className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-24"
+              className={`grid gap-6 mb-24 ${
+                viewMode === "grid"
+                  ? "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                  : "grid-cols-1"
+              }`}
               variants={stagger}
               initial="hidden"
               whileInView="show"
@@ -111,31 +167,21 @@ export default function SectorsPage() {
                   variants={fadeIn}
                   className="glass-card rounded-3xl p-7 group hover:border-primary/30 hover:-translate-y-1 transition-all duration-500 flex flex-col"
                 >
-                  {/* Icon */}
-                  <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${sector.color} flex items-center justify-center text-white shadow-lg mb-5 group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    <sector.icon className="w-6 h-6" />
-                  </div>
+                  {/* Icon removed */}
 
                   <h3 className="text-lg font-black text-foreground mb-2 group-hover:text-primary transition-colors duration-300 leading-tight">
                     {sector.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-grow">
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 grow">
                     {sector.desc}
                   </p>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {sector.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/8 text-primary/80 border border-primary/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <Button
+                    variant="outline"
+                    className="mt-auto w-fit rounded-full border-primary/20 hover:border-primary/50"
+                  >
+                    Learn More
+                  </Button>
                 </motion.div>
               ))}
             </motion.div>
@@ -163,7 +209,7 @@ export default function SectorsPage() {
                 <Button
                   onClick={() => navigate("/contact")}
                   size="lg"
-                  className="rounded-full h-14 px-10 font-bold text-base shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-all gap-2 group"
+                  className="rounded-full h-14 px-10 font-bold text-base bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-xl shadow-[#f07a1f]/25 hover:shadow-[#d96812]/40 transition-all gap-2 group"
                 >
                   Discuss Your Sector
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

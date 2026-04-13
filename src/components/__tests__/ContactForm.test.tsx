@@ -5,11 +5,12 @@ import { ContactForm } from "@/components/ContactForm";
 describe("ContactForm", () => {
   it("renders all form fields", () => {
     render(<ContactForm />);
-    expect(screen.getByLabelText(/name \*/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/email \*/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/first name/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/last name/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/company/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/subject \*/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/message \*/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/phone/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/message/i)).toBeInTheDocument();
   });
 
   it("renders the send button", () => {
@@ -22,11 +23,15 @@ describe("ContactForm", () => {
   it("allows typing in form fields", () => {
     render(<ContactForm />);
 
-    const nameInput = screen.getByLabelText(/name \*/i);
-    fireEvent.change(nameInput, { target: { value: "John Doe" } });
-    expect(nameInput).toHaveValue("John Doe");
+    const firstNameInput = screen.getByLabelText(/first name/i);
+    fireEvent.change(firstNameInput, { target: { value: "John" } });
+    expect(firstNameInput).toHaveValue("John");
 
-    const emailInput = screen.getByLabelText(/email \*/i);
+    const lastNameInput = screen.getByLabelText(/last name/i);
+    fireEvent.change(lastNameInput, { target: { value: "Doe" } });
+    expect(lastNameInput).toHaveValue("Doe");
+
+    const emailInput = screen.getByLabelText(/email/i);
     fireEvent.change(emailInput, { target: { value: "john@example.com" } });
     expect(emailInput).toHaveValue("john@example.com");
   });
@@ -34,19 +39,22 @@ describe("ContactForm", () => {
   it("submits form successfully with valid data and shows thank you message", async () => {
     render(<ContactForm />);
 
-    fireEvent.change(screen.getByLabelText(/name \*/i), {
-      target: { value: "John Doe" },
+    fireEvent.change(screen.getByLabelText(/first name/i), {
+      target: { value: "John" },
     });
-    fireEvent.change(screen.getByLabelText(/email \*/i), {
+    fireEvent.change(screen.getByLabelText(/last name/i), {
+      target: { value: "Doe" },
+    });
+    fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "john@example.com" },
     });
     fireEvent.change(screen.getByLabelText(/company/i), {
       target: { value: "Test Corp" },
     });
-    fireEvent.change(screen.getByLabelText(/subject \*/i), {
-      target: { value: "Project Inquiry" },
+    fireEvent.change(screen.getByLabelText(/phone/i), {
+      target: { value: "+914035866390" },
     });
-    fireEvent.change(screen.getByLabelText(/message \*/i), {
+    fireEvent.change(screen.getByLabelText(/message/i), {
       target: { value: "I would like to discuss a project." },
     });
 
@@ -64,16 +72,19 @@ describe("ContactForm", () => {
   it("shows received message confirmation after submission", async () => {
     render(<ContactForm />);
 
-    fireEvent.change(screen.getByLabelText(/name \*/i), {
-      target: { value: "Jane Doe" },
+    fireEvent.change(screen.getByLabelText(/first name/i), {
+      target: { value: "Jane" },
     });
-    fireEvent.change(screen.getByLabelText(/email \*/i), {
+    fireEvent.change(screen.getByLabelText(/last name/i), {
+      target: { value: "Doe" },
+    });
+    fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "jane@example.com" },
     });
-    fireEvent.change(screen.getByLabelText(/subject \*/i), {
-      target: { value: "Test Subject" },
+    fireEvent.change(screen.getByLabelText(/phone/i), {
+      target: { value: "+914035866390" },
     });
-    fireEvent.change(screen.getByLabelText(/message \*/i), {
+    fireEvent.change(screen.getByLabelText(/message/i), {
       target: { value: "This is a test message with enough length." },
     });
 
@@ -96,7 +107,7 @@ describe("ContactForm", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/name must be at least 2 characters/i)
+        screen.getByText(/first name must be at least 2 characters/i)
       ).toBeInTheDocument();
     });
   });

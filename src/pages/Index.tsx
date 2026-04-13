@@ -4,9 +4,7 @@ import HeroSection from "@/components/HeroSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import FloTorchSection from "@/components/FloTorchSection";
-import ClientsSection from "@/components/ClientsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import CaseStudiesSection from "@/components/CaseStudiesSection";
+import TeamsSection from "@/components/TeamsSection";
 import ServicesSection from "@/components/ServicesSection";
 import CTASection from "@/components/CTASection";
 import { PageLayout } from "@/components/PageLayout";
@@ -21,6 +19,7 @@ import { pageMetadata } from "@/data/site";
  * 
  * Main assembly point for all high-fidelity sections. 
  * Orchestrates navigation, scroll reveals, and global layout flow.
+ * Uses varied 3D reveal effects for each section.
  */
 const Index = () => {
   const location = useLocation();
@@ -54,50 +53,38 @@ const Index = () => {
       </section>
 
       <section id="capabilities">
-        <ScrollReveal>
+        <ScrollReveal variant="depth">
           <CapabilitiesSection />
         </ScrollReveal>
       </section>
 
       <section id="expertise">
-        <ScrollReveal>
+        <ScrollReveal variant="blur">
           <ExpertiseSection />
         </ScrollReveal>
       </section>
 
       {/* Feature Sections */}
       <section id="flotorch">
-        <ScrollReveal>
+        <ScrollReveal variant="flip">
           <FloTorchSection />
         </ScrollReveal>
       </section>
 
-      <section id="clients">
-        <ScrollReveal>
-          <ClientsSection />
-        </ScrollReveal>
-      </section>
-
-      <section id="testimonials">
-        <ScrollReveal>
-          <TestimonialsSection />
-        </ScrollReveal>
-      </section>
-
-      <section id="case-studies">
-        <ScrollReveal>
-          <CaseStudiesSection />
-        </ScrollReveal>
-      </section>
-
       <section id="services">
-        <ScrollReveal>
+        <ScrollReveal variant="depth">
           <ServicesSection />
         </ScrollReveal>
       </section>
 
+      <section id="teams">
+        <ScrollReveal variant="flip">
+          <TeamsSection />
+        </ScrollReveal>
+      </section>
+
       <section id="contact">
-        <ScrollReveal>
+        <ScrollReveal variant="blur">
           <CTASection />
         </ScrollReveal>
       </section>

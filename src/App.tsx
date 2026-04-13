@@ -22,7 +22,7 @@ const Contact = lazy(() => import("./pages/Contact.tsx"));
  */
 const PageLoader = () => (
   <div
-    className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background gap-6"
+    className="fixed inset-0 z-9999 flex flex-col items-center justify-center bg-background gap-6"
     role="status"
     aria-label="Loading page"
   >
@@ -53,7 +53,7 @@ const App = () => {
 
   return (
     <ErrorBoundary>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[99999] focus:p-4 focus:bg-background focus:text-foreground focus:top-0 focus:left-0 font-bold">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-99999 focus:p-4 focus:bg-background focus:text-foreground focus:top-0 focus:left-0 font-bold">
         Skip to main content
       </a>
       <TooltipProvider>

@@ -94,6 +94,33 @@ export default {
           "50%": { backgroundPosition: "100% 50%" },
           "100%": { backgroundPosition: "0% 50%" },
         },
+        // New 3D keyframes
+        "float-3d": {
+          "0%, 100%": { transform: "perspective(1000px) translateY(0) rotateX(0deg) rotateY(0deg)" },
+          "25%": { transform: "perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(-2deg)" },
+          "50%": { transform: "perspective(1000px) translateY(-12px) rotateX(-1deg) rotateY(2deg)" },
+          "75%": { transform: "perspective(1000px) translateY(-6px) rotateX(1deg) rotateY(-1deg)" },
+        },
+        "depth-pulse": {
+          "0%, 100%": { transform: "perspective(800px) translateZ(0)" },
+          "50%": { transform: "perspective(800px) translateZ(20px)" },
+        },
+        "shimmer-slide": {
+          "0%": { transform: "translateX(-100%) skewX(-15deg)" },
+          "100%": { transform: "translateX(200%) skewX(-15deg)" },
+        },
+        "glow-breathe": {
+          "0%, 100%": {
+            boxShadow: "0 0 20px hsl(var(--primary) / 0.15), 0 0 40px hsl(var(--primary) / 0.05)",
+          },
+          "50%": {
+            boxShadow: "0 0 40px hsl(var(--primary) / 0.3), 0 0 80px hsl(var(--primary) / 0.1), 0 0 120px hsl(var(--primary) / 0.05)",
+          },
+        },
+        "scale-breathe": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.03)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -101,17 +128,47 @@ export default {
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
         "gradient-spin": "gradient-spin 4s ease infinite",
+        // New animations
+        "float-3d": "float-3d 6s ease-in-out infinite",
+        "depth-pulse": "depth-pulse 4s ease-in-out infinite",
+        "shimmer-slide": "shimmer-slide 3s ease-in-out infinite",
+        "glow-breathe": "glow-breathe 4s ease-in-out infinite",
+        "scale-breathe": "scale-breathe 5s ease-in-out infinite",
+      },
+      backdropBlur: {
+        xs: "2px",
+        "3xl": "64px",
+      },
+      transitionTimingFunction: {
+        "spring": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "smooth-out": "cubic-bezier(0, 0, 0.2, 1)",
+        "bounce-out": "cubic-bezier(0.34, 1.56, 0.64, 1)",
       },
     },
   },
   plugins: [
     tailwindcssAnimate,
-    // Adds perspective-{value} utilities for 3D transforms
+    // 3D Transform Utilities
     plugin(({ addUtilities }) => {
       addUtilities({
         ".perspective-500": { perspective: "500px" },
+        ".perspective-800": { perspective: "800px" },
         ".perspective-1000": { perspective: "1000px" },
+        ".perspective-1200": { perspective: "1200px" },
         ".perspective-1500": { perspective: "1500px" },
+        ".perspective-2000": { perspective: "2000px" },
+        ".preserve-3d": { transformStyle: "preserve-3d" },
+        ".backface-hidden": { backfaceVisibility: "hidden" },
+        ".translate-z-0": { transform: "translateZ(0)" },
+        ".translate-z-10": { transform: "translateZ(10px)" },
+        ".translate-z-20": { transform: "translateZ(20px)" },
+        ".translate-z-40": { transform: "translateZ(40px)" },
+        // GPU-accelerated layer promotion
+        ".gpu-accelerated": {
+          willChange: "transform",
+          transform: "translateZ(0)",
+          backfaceVisibility: "hidden",
+        },
       });
     }),
   ],

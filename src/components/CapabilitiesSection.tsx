@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { useSectionNavigation } from "@/hooks/useSectionNavigation";
 import { Button } from "@/components/ui/button";
 import { capabilitiesData } from "@/data/content";
 
@@ -48,18 +48,7 @@ const CapabilityCard = ({ cap }: { cap: typeof capabilitiesData[0] }) => {
       >
         <div className="relative z-10">
           <div className="flex items-start justify-between mb-8">
-            <div className="relative">
-              <div 
-                className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 relative z-10"
-                style={{ backgroundColor: `${cap.color}15` }}
-              >
-                <cap.icon className="w-7 h-7 transition-all duration-500 group-hover:rotate-12" style={{ color: cap.color }} />
-              </div>
-              <div 
-                className="absolute inset-0 blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"
-                style={{ backgroundColor: cap.color }}
-              />
-            </div>
+            {/* Removed logo/icon here */}
             <span className="text-5xl font-black text-muted-foreground/10 group-hover:text-primary/10 transition-colors duration-500 italic">
               {cap.number}
             </span>
@@ -83,14 +72,14 @@ const CapabilityCard = ({ cap }: { cap: typeof capabilitiesData[0] }) => {
         </div>
 
         {/* Shine effect */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
       </motion.div>
     </motion.div>
   );
 };
 
 const CapabilitiesSection = () => {
-  const scrollToSection = useSmoothScroll();
+  const { navigateToRoute } = useSectionNavigation();
 
   return (
     <section className="py-32 bg-background relative overflow-hidden" aria-labelledby="capabilities-heading">
@@ -117,20 +106,33 @@ const CapabilitiesSection = () => {
               <div className="relative z-10">
                 <div className="w-12 h-1 bg-primary mb-8 rounded-full" />
                 <h2 id="capabilities-heading" className="text-4xl font-black mb-6 leading-tight">
-                  Our Core <br />
-                  <span className="text-primary italic">AI Powers</span>
+                  Expertise
                 </h2>
                 <p className="text-slate-400 text-sm leading-relaxed mb-10">
-                  We don't just build models; we engineer robust, production-grade architectures.
+                  Our systematic approach ensures strategic excellence through proven methodologies and expert guidance
                 </p>
+
+                <div className="grid grid-cols-3 gap-4 mb-10">
+                  <div>
+                    <div className="text-2xl font-black text-white">98%</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">Client Satisfaction</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-black text-white">250+</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">Projects Delivered</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-black text-white">15+</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">Years Experience</div>
+                  </div>
+                </div>
               </div>
               
               <Button
-                onClick={() => scrollToSection("contact")}
-                variant="outline"
-                className="border-white/10 hover:bg-white/5 text-white rounded-full group w-full flex justify-between h-12"
+                onClick={() => navigateToRoute("/expertise")}
+                className="bg-[#f07a1f] border-[#f07a1f] hover:bg-[#d96812] hover:border-[#d96812] text-white rounded-full group w-full flex justify-between h-12"
               >
-                DISCOVER MORE
+                Explore Our Expertise
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>

@@ -5,10 +5,10 @@ import { fadeIn, stagger } from "@/lib/animations";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { heroContent } from "@/data/content";
+import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { OptimizedVideo } from "@/components/OptimizedVideo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import Hero3DParallax from "./Hero3DParallax";
 
 /** Map stat color tokens to Tailwind class strings */
 const statIconColor: Record<string, string> = {
@@ -50,18 +50,14 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative pt-32 pb-24 overflow-hidden mesh-gradient min-h-[90vh] flex items-center"
+      className="relative pt-32 pb-24 overflow-hidden min-h-[90vh] flex items-center bg-white"
       aria-labelledby="hero-heading"
       aria-describedby="hero-desc"
     >
       {/* Visually hidden description for screen readers */}
       <span id="hero-desc" className="sr-only">
-        Design, deploy, and optimize production AI with disciplined engineering, resilient data pipelines, and enterprise-grade governance.
+        {heroContent.description}
       </span>
-      {/* Background Decorative Element */}
-      <Hero3DParallax />
-      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-primary/20 to-transparent" />
-      
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           className="grid lg:grid-cols-2 gap-16 items-center"
@@ -74,8 +70,13 @@ const HeroSection = () => {
           <motion.div className="space-y-8 lg:space-y-10" variants={fadeIn}>
             <h1 id="hero-heading" className="fluid-h1 hero-title max-w-2xl text-foreground">
               <span className="relative inline-block">{heroContent.title}</span>{" "}
-              <span className="hero-title-accent text-glow mt-2 inline-block whitespace-nowrap animate-gradient-spin sm:mt-0 sm:ml-2">
-                {heroContent.titleHighlight}
+              <span className="mt-2 inline-block sm:mt-0 sm:ml-2 align-middle">
+                <img
+                  src={siteConfig.logoPath}
+                  alt={heroContent.titleHighlight}
+                  className="w-auto"
+                  style={{ height: "155px" }}
+                />
               </span>
             </h1>
 
@@ -91,19 +92,10 @@ const HeroSection = () => {
               <Button
                 size="xl"
                 onClick={() => navigateToSection("contact")}
-                className="group h-14 rounded-full px-8 text-sm font-black tracking-[0.18em] shadow-2xl shadow-primary/20 transition-all duration-500 hover:shadow-primary/40"
+                className="group h-14 rounded-full px-8 text-sm font-black tracking-[0.18em] bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-2xl shadow-[#f07a1f]/25 transition-all duration-500 hover:shadow-[#d96812]/40"
               >
                 {heroContent.cta}
                 <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1.5" />
-              </Button>
-
-              <Button
-                variant="outline"
-                size="xl"
-                onClick={() => navigateToSection("expertise")}
-                className="h-14 rounded-full border-primary/20 bg-background/70 px-8 text-sm font-semibold text-foreground backdrop-blur-sm"
-              >
-                {heroContent.secondaryCta}
               </Button>
             </motion.div>
 

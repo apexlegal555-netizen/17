@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => {
 
     build: {
       // Target modern browsers for smaller output
-      target: "es2020",
+      target: "es2022",
       // Warn on chunks > 500kb
       chunkSizeWarningLimit: 500,
       rollupOptions: {
@@ -50,6 +50,9 @@ export default defineConfig(({ mode }) => {
               }
               if (id.includes("framer-motion")) {
                 return "vendor-motion";
+              }
+              if (id.includes("three")) {
+                return "vendor-three";
               }
               if (id.includes("@radix-ui")) {
                 return "vendor-radix";

@@ -1,78 +1,127 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Building2,
-  Factory,
-  GraduationCap,
-  HeartPulse,
-  Landmark,
-  ShoppingCart,
-  Truck,
-  Zap,
-} from "lucide-react";
-
 export interface SectorItem {
-  icon: LucideIcon;
   title: string;
   desc: string;
-  tags: string[];
-  color: string;
 }
 
 export const sectors: SectorItem[] = [
   {
-    icon: HeartPulse,
-    title: "Healthcare & Life Sciences",
-    desc: "AI-powered diagnostics, clinical trial optimization, and patient outcome prediction at scale.",
-    tags: ["Predictive Analytics", "Medical Imaging AI", "Drug Discovery"],
-    color: "from-rose-500 to-pink-400",
+    title: "Agriculture & Cooperation",
+    desc: "Agricultural policies and cooperative legal frameworks",
   },
   {
-    icon: Landmark,
-    title: "Financial Services",
-    desc: "Fraud detection, risk modeling, and intelligent automation for banks and fintech platforms.",
-    tags: ["Fraud Detection", "Credit Scoring", "Algorithmic Trading"],
-    color: "from-blue-500 to-cyan-400",
+    title: "Animal Husbandry & Fishing",
+    desc: "Livestock and fisheries regulatory compliance",
   },
   {
-    icon: ShoppingCart,
-    title: "Retail & E-Commerce",
-    desc: "Personalization engines, demand forecasting, and supply chain intelligence for modern retail.",
-    tags: ["Recommendation Systems", "Demand Forecasting", "Visual Search"],
-    color: "from-orange-500 to-amber-400",
+    title: "Art & Culture",
+    desc: "Cultural heritage and artistic legal matters",
   },
   {
-    icon: Factory,
-    title: "Manufacturing & Industry",
-    desc: "Predictive maintenance, quality control vision systems, and production optimization.",
-    tags: ["Predictive Maintenance", "Computer Vision QC", "Digital Twin"],
-    color: "from-slate-500 to-slate-400",
+    title: "Chemicals & Fertilizers",
+    desc: "Chemical industry regulations and safety compliance",
   },
   {
-    icon: Building2,
-    title: "Real Estate & PropTech",
-    desc: "Automated valuation models, market intelligence, and tenant experience platforms.",
-    tags: ["AVM Models", "Market Intelligence", "Smart Buildings"],
-    color: "from-emerald-500 to-teal-400",
+    title: "Coal & Mine",
+    desc: "Mining operations and environmental compliance",
   },
   {
-    icon: Truck,
-    title: "Logistics & Supply Chain",
-    desc: "Route optimization, inventory intelligence, and last-mile delivery AI.",
-    tags: ["Route Optimization", "Inventory AI", "Demand Sensing"],
-    color: "from-violet-500 to-purple-400",
+    title: "Commerce & Industry",
+    desc: "Business regulations and industrial policies",
   },
   {
-    icon: GraduationCap,
-    title: "Education & EdTech",
-    desc: "Adaptive learning systems, student performance prediction, and content personalization.",
-    tags: ["Adaptive Learning", "Performance Analytics", "Content AI"],
-    color: "from-indigo-500 to-blue-400",
+    title: "Communications & Information Technology",
+    desc: "IT regulations and telecommunications law",
   },
   {
-    icon: Zap,
-    title: "Energy & Utilities",
-    desc: "Grid optimization, renewable energy forecasting, and predictive asset management.",
-    tags: ["Grid Optimization", "Energy Forecasting", "Asset Management"],
-    color: "from-yellow-500 to-orange-400",
+    title: "Defence",
+    desc: "Defense sector legal and regulatory support",
+  },
+  {
+    title: "Education & Training",
+    desc: "Educational policies and institutional governance",
+  },
+  {
+    title: "Employment & Labour",
+    desc: "Labor relations and employment law",
+  },
+  {
+    title: "Energy & Power",
+    desc: "Energy sector regulations and power policies",
+  },
+  {
+    title: "Environment & Natural Resources",
+    desc: "Environmental law and natural resource management",
+  },
+  {
+    title: "Finance, Banking & Insurance",
+    desc: "Financial services and banking regulations",
+  },
+  {
+    title: "Food & Public Distribution",
+    desc: "Food safety and public distribution systems",
+  },
+  {
+    title: "Forestry & Wildlife",
+    desc: "Forest conservation and wildlife protection",
+  },
+  {
+    title: "Governance & Administration",
+    desc: "Administrative law and governance structures",
+  },
+  {
+    title: "Health & Family welfare",
+    desc: "Healthcare regulations and family welfare policies",
+  },
+  {
+    title: "Home affairs & National Security",
+    desc: "Internal security and home affairs legal support",
+  },
+  {
+    title: "Housing & Urban Development",
+    desc: "Urban planning and housing development law",
+  },
+  {
+    title: "Information & Broadcasting",
+    desc: "Media law and broadcasting regulations",
+  },
+  {
+    title: "International Affairs",
+    desc: "International law and diplomatic relations",
+  },
+  {
+    title: "Law & Justice",
+    desc: "Judicial system and legal framework support",
+  },
+  {
+    title: "People & Organisations",
+    desc: "Organizational law and people management",
+  },
+  {
+    title: "Petroleum, Oil & Natural Gas",
+    desc: "Oil and gas industry legal compliance",
+  },
+  {
+    title: "Rural Development & Panchayati Raj",
+    desc: "Rural development and local governance",
+  },
+  {
+    title: "Science, Technology & Research",
+    desc: "Research and technology sector legal support",
+  },
+  {
+    title: "Social Justice & Empowerment",
+    desc: "Social welfare and empowerment programs",
+  },
+  {
+    title: "Tourism",
+    desc: "Tourism industry regulations and development",
+  },
+  {
+    title: "Transport & Infrastructure",
+    desc: "Transportation and infrastructure development",
+  },
+  {
+    title: "Youth Affairs & Sports",
+    desc: "Sports governance and youth development",
   },
 ];

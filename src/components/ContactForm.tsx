@@ -20,10 +20,11 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  firstName: z.string().min(2, "First name must be at least 2 characters"),
+  lastName: z.string().min(2, "Last name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   company: z.string().optional(),
-  subject: z.string().min(5, "Subject must be at least 5 characters"),
+  phone: z.string().min(7, "Please enter a valid phone number"),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
@@ -73,10 +74,11 @@ export function ContactForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
+      firstName: "",
+      lastName: "",
       email: "",
       company: "",
-      subject: "",
+      phone: "",
       message: "",
     },
   });
@@ -130,10 +132,10 @@ export function ContactForm() {
   return (
     <motion.div variants={fadeIn}>
       <h3 className="text-2xl font-black tracking-tight mb-2">
-        Schedule a Consultation
+        Get in Touch
       </h3>
       <p className="text-muted-foreground mb-8 text-sm">
-        Tell us about your project and we'll help you find the right solution.
+        Ready to transform your business strategy? Let&apos;s discuss how we can help you achieve your goals.
       </p>
 
       <Form {...form}>
@@ -141,13 +143,13 @@ export function ContactForm() {
           <div className="grid md:grid-cols-2 gap-5">
             <FormField
               control={form.control}
-              name="name"
+              name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Name *</FormLabel>
+                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">First Name</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="John Doe"
+                      placeholder="Enter your first name"
                       className={inputClassName}
                       {...field}
                     />
@@ -158,14 +160,52 @@ export function ContactForm() {
             />
             <FormField
               control={form.control}
+              name="lastName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Last Name</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Enter your last name"
+                      className={inputClassName}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            <FormField
+              control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email *</FormLabel>
+                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Email</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
-                      placeholder="john@company.com"
+                      placeholder="Enter your email address"
+                      className={inputClassName}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="company"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Enter your company name"
                       className={inputClassName}
                       {...field}
                     />
@@ -178,31 +218,13 @@ export function ContactForm() {
 
           <FormField
             control={form.control}
-            name="company"
+            name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</FormLabel>
+                <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Phone</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder="Your company name"
-                    className={inputClassName}
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="subject"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Subject *</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="How can we help?"
+                    placeholder="Enter your phone number"
                     className={inputClassName}
                     {...field}
                   />
@@ -217,11 +239,11 @@ export function ContactForm() {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Message *</FormLabel>
+                <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Message</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Tell us about your project, timeline, and goals..."
-                    className={`${inputClassName} min-h-[120px] resize-none py-3`}
+                    placeholder="Tell us about your project or how we can help you..."
+                    className={`${inputClassName} min-h-30 resize-none py-3`}
                     {...field}
                   />
                 </FormControl>
@@ -233,7 +255,7 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-full h-14 font-bold text-base group shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
+            className="w-full rounded-full h-14 font-bold text-base group bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-lg shadow-[#f07a1f]/25 hover:shadow-[#d96812]/40 transition-all duration-300"
           >
             {isSubmitting ? (
               <>

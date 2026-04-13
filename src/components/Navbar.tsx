@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Fragment } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeIn } from "@/lib/animations";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { primaryNavLinks, siteConfig } from "@/data/site";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
@@ -14,19 +14,9 @@ import { useSectionNavigation } from "@/hooks/useSectionNavigation";
  */
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const { navigateHome, navigateToRoute, navigateToSection } =
     useSectionNavigation();
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Close mobile menu on escape key
   useEffect(() => {
@@ -64,78 +54,76 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-        scrolled
-          ? "py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-lg border-b border-white/20"
-          : "py-6 bg-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out py-0 bg-white shadow-none border-0"
+      style={{ background: '#fff' }}
       variants={fadeIn}
       initial="hidden"
       animate="show"
     >
-      <div className="container mx-auto px-6 flex items-center justify-between min-h-[72px]">
+      <div className="container mx-auto px-6 flex items-center justify-between min-h-13.75 gap-0">
         {/* Logo */}
         <a
           href="/"
-          className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 rounded-full"
+          className="flex items-center group focus:outline-none"
           onClick={handleLogoClick}
         >
           <img
             src={siteConfig.logoPath}
             alt={`${siteConfig.name} logo`}
-            className="w-auto transition-all duration-500 drop-shadow-lg group-hover:scale-105 group-active:scale-95"
-            style={{ height: scrolled ? "40px" : "60px" }}
+            className="w-auto transition-all duration-500 group-hover:scale-105 group-active:scale-95 border-0 outline-none bg-transparent shadow-none"
+            style={{ height: '89px', border: 0, background: 'transparent', boxShadow: 'none' }}
           />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-full">
-          {primaryNavLinks.map((link) => (
-            <div
-              key={link.label}
-              className="relative px-4 py-2"
-              onMouseEnter={() => setHoveredLink(link.label)}
-              onMouseLeave={() => setHoveredLink(null)}
-            >
-              {hoveredLink === link.label && (
-                <motion.div
-                  layoutId="nav-pill"
-                  className="absolute inset-0 bg-primary/10 rounded-full shadow-md"
-                  transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
-                />
-              )}
-              <a
-                href={"href" in link ? link.href : `#${link.sectionId}`}
-                className={`relative z-10 text-sm font-semibold transition-all duration-300 active:scale-95 px-2 py-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
-                  hoveredLink === link.label ? "text-primary" : "text-muted-foreground"
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.sectionId, "href" in link ? link.href : undefined);
-                }}
-                tabIndex={0}
-              >
-                {link.label}
-              </a>
-            </div>
-          ))}
+        <nav className="hidden lg:flex flex-1 items-center justify-center gap-2 p-0 m-0 bg-transparent border-0 shadow-none rounded-none">
+          {primaryNavLinks.map((link) => {
+            const isAboutUs = link.label === "About Us";
+            return (
+              <Fragment key={link.label}>
+                <div
+                  className="relative px-4 py-0 m-0 bg-transparent border-0 shadow-none rounded-none"
+                  onMouseEnter={() => setHoveredLink(link.label)}
+                  onMouseLeave={() => setHoveredLink(null)}
+                >
+                  <a
+                    href={"href" in link ? link.href : `#${link.sectionId}`}
+                    className={`relative z-10 text-sm font-semibold transition-all duration-300 active:scale-95 px-2 py-1 focus:outline-none ${
+                      hoveredLink === link.label ? "text-primary" : "text-muted-foreground"
+                    }`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(link.sectionId, "href" in link ? link.href : undefined);
+                    }}
+                    tabIndex={0}
+                  >
+                    {link.label}
+                  </a>
+                </div>
+                {isAboutUs && (
+                  <div className="relative px-4 py-0 m-0 bg-transparent border-0 shadow-none rounded-none">
+                    <a
+                      href="#contact"
+                      className={`relative z-10 text-sm font-semibold transition-all duration-300 active:scale-95 px-2 py-1 focus:outline-none ${
+                        hoveredLink === "Contact Us" ? "text-primary" : "text-muted-foreground"
+                      }`}
+                      onMouseEnter={() => setHoveredLink("Contact Us")}
+                      onMouseLeave={() => setHoveredLink(null)}
+                      onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
+                      tabIndex={0}
+                    >
+                      Contact Us
+                    </a>
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
         </nav>
-
-        {/* Action Button */}
-        <div className="hidden lg:flex items-center gap-3">
-
-          <Button
-            onClick={() => handleNavClick("contact")}
-            className="rounded-full px-8 bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95 gap-2"
-          >
-            CONTACT US
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </div>
 
         {/* Mobile Menu Button */}
         <button
-          className={`lg:hidden relative z-[60] p-3 rounded-full transition-all active:scale-95 touch-manipulation ${
+          className={`lg:hidden relative z-60 p-3 rounded-full transition-all active:scale-95 touch-manipulation ${
             isOpen ? "bg-primary text-primary-foreground" : "bg-white/10 text-foreground hover:bg-white/20"
           }`}
           onClick={() => setIsOpen(!isOpen)}
@@ -153,7 +141,7 @@ const Navbar = () => {
         {isOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 bg-background/98 backdrop-blur-2xl z-[55] lg:hidden flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 bg-background/98 backdrop-blur-2xl z-55 lg:hidden flex flex-col items-center justify-center gap-8"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
@@ -164,7 +152,7 @@ const Navbar = () => {
                 <motion.a
                   key={link.label}
                   href={"href" in link ? link.href : `#${link.sectionId}`}
-                  className="text-3xl font-black tracking-tight text-foreground hover:text-primary transition-colors py-2 px-4 min-h-[48px] flex items-center active:scale-95"
+                  className="text-3xl font-black tracking-tight text-foreground hover:text-primary transition-colors py-2 px-4 min-h-12 flex items-center active:scale-95"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}

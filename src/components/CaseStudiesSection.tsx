@@ -111,7 +111,7 @@ const CaseStudiesSection = () => {
         </motion.div>
 
         {/* Slider */}
-        <div className="min-h-[400px]">
+        <div className="min-h-100">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={current}
@@ -124,7 +124,7 @@ const CaseStudiesSection = () => {
             >
               {/* Gradient Card */}
               <div
-                className={`relative overflow-hidden bg-gradient-to-br ${cs.color} rounded-[2rem] p-10 flex flex-col justify-end min-h-[360px] text-white shadow-2xl group transition-transform duration-500 hover:scale-[1.02]`}
+                className={`relative overflow-hidden bg-linear-to-br ${cs.color} rounded-4xl p-10 flex flex-col justify-end min-h-90 text-white shadow-2xl group transition-transform duration-500 hover:scale-[1.02]`}
               >
                 <div className="absolute inset-0 bg-black/10 mix-blend-overlay opacity-50 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
                 <div className="relative z-10">
@@ -141,7 +141,7 @@ const CaseStudiesSection = () => {
               </div>
 
               {/* Content Card */}
-              <div className="glass-card rounded-[2rem] p-10 flex flex-col justify-between hover:border-primary/20 transition-colors duration-500">
+              <div className="glass-card rounded-4xl p-10 flex flex-col justify-between hover:border-primary/20 transition-colors duration-500">
                 <div>
                   <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
                     <span className="text-primary font-black text-lg">{current + 1}</span>

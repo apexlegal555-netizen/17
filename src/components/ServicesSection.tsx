@@ -16,12 +16,50 @@ import { services } from "@/data/services";
 const ServicesSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const { navigateToSection } = useSectionNavigation();
+  const industryServices = [
+    {
+      ...services[0],
+      title: "Finance",
+      points: [
+        "Banking, lending, and regulatory compliance support",
+        "Contracts, documentation, and due diligence advisory",
+        "Risk management and governance-aligned legal structuring",
+      ],
+    },
+    {
+      ...services[1],
+      title: "Health & Family",
+      points: [
+        "Healthcare policy and institutional legal frameworks",
+        "Compliance support for hospitals and care ecosystems",
+        "Family welfare and public-health legal advisory",
+      ],
+    },
+    {
+      ...services[2],
+      title: "Education",
+      points: [
+        "Regulatory and governance advisory for institutions",
+        "Academic policy, accreditation, and compliance support",
+        "Contracts and legal structuring for education initiatives",
+      ],
+    },
+    {
+      ...services[3],
+      title: "Public & Governance",
+      points: [
+        "Administrative and public policy legal support",
+        "Governance framework advisory and implementation",
+        "Institutional compliance and dispute-risk mitigation",
+      ],
+    },
+  ];
 
   return (
     <section className="relative py-32 overflow-hidden" aria-labelledby="services-heading">
       {/* Ambient background */}
-      <div className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
-      <div className="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute -top-40 -right-40 w-125 h-125 bg-primary/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
+      <div className="absolute -bottom-40 -left-40 w-100 h-100 bg-accent/5 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
       {/* Grid pattern */}
       <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
            style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "32px 32px" }}
@@ -42,7 +80,7 @@ const ServicesSection = () => {
             className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase mb-6 border border-primary/20 backdrop-blur-sm"
           >
             <Wrench className="w-3.5 h-3.5" />
-            Beyond AI
+            Industries
           </motion.div>
 
           <motion.h2
@@ -50,15 +88,15 @@ const ServicesSection = () => {
             variants={fadeIn}
             className="text-4xl md:text-5xl font-black tracking-tighter mb-4"
           >
-            Technology <span className="text-primary italic">Services</span>
+            Sector <span className="text-primary italic">Coverage</span>
           </motion.h2>
 
           <motion.p
             variants={fadeIn}
             className="text-lg text-muted-foreground max-w-2xl leading-relaxed"
           >
-            We help businesses solve technology challenges beyond AI by delivering
-            services that improve efficiency, reliability, and outcomes.
+            Finance, Health &amp; Family, Education, and Public &amp; Governance
+            are among the sectors where we deliver specialized legal support.
           </motion.p>
         </motion.div>
 
@@ -72,20 +110,20 @@ const ServicesSection = () => {
         >
           {/* Image Column */}
           <motion.div className="hidden lg:block relative" variants={fadeIn}>
-            <div className="absolute -inset-4 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 rounded-[2.5rem] blur-2xl opacity-60 pointer-events-none" aria-hidden="true" />
-            <div className="relative glass-card rounded-[2rem] p-3 group">
-              <div className="rounded-[1.5rem] overflow-hidden">
+            <div className="absolute -inset-4 bg-linear-to-br from-primary/10 via-transparent to-accent/10 rounded-[2.5rem] blur-2xl opacity-60 pointer-events-none" aria-hidden="true" />
+            <div className="relative glass-card rounded-4xl p-3 group">
+              <div className="rounded-3xl overflow-hidden">
                 <img
                   src={servicesImage}
                   alt="Technology services — cloud and data engineering"
                   loading="lazy"
-                  className="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="w-full h-130 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
               {/* Service count badge */}
               <div className="absolute -bottom-5 -left-5 glass-card rounded-2xl px-5 py-3 flex items-center gap-3 shadow-2xl">
                 <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <span className="text-primary font-black text-sm">{services.length}</span>
+                  <span className="text-primary font-black text-sm">{industryServices.length}</span>
                 </div>
                 <span className="text-xs font-black uppercase tracking-widest text-foreground">Services</span>
               </div>
@@ -94,7 +132,7 @@ const ServicesSection = () => {
 
           {/* Accordion Column */}
           <motion.div className="space-y-3" variants={fadeIn}>
-            {services.map((service, i) => (
+            {industryServices.map((service, i) => (
               <div
                 key={i}
                 className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
@@ -106,7 +144,7 @@ const ServicesSection = () => {
                 <button
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
                   className={`w-full flex items-center justify-between p-5 text-left transition-colors duration-300 ${
-                    openIndex === i ? "bg-primary/5" : "hover:bg-primary/[0.02]"
+                    openIndex === i ? "bg-primary/5" : "hover:bg-primary/2"
                   }`}
                   aria-expanded={openIndex === i}
                   aria-controls={`service-content-${i}`}
@@ -144,7 +182,7 @@ const ServicesSection = () => {
                       className="overflow-hidden"
                     >
                       <div className="px-5 pb-6 pt-2">
-                        <ul className="space-y-3 ml-[3.75rem]">
+                        <ul className="space-y-3 ml-15">
                           {service.points.map((point, j) => (
                             <li key={j} className="text-sm text-muted-foreground flex items-start gap-3">
                               <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-1.5 shrink-0" aria-hidden="true" />
@@ -152,7 +190,7 @@ const ServicesSection = () => {
                             </li>
                           ))}
                         </ul>
-                        <div className="ml-[3.75rem] mt-5">
+                        <div className="ml-15 mt-5">
                           <Button
                             variant="ghost"
                             size="sm"

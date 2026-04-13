@@ -28,10 +28,10 @@ export const siteConfig = {
 
 export const primaryNavLinks: NavLink[] = [
   { label: "Home", sectionId: "home" },
-  { label: "Expertise", sectionId: "expertise" },
-  { label: "FloTorch", sectionId: "flotorch" },
-  { label: "Services", sectionId: "services" },
-  { label: "Case Studies", sectionId: "case-studies" },
+  { label: "Expertise", sectionId: "expertise", href: "/expertise" },
+  { label: "Sectors", sectionId: "sectors", href: "/sectors" },
+  { label: "Services", sectionId: "services", href: "/services" },
+  { label: "Team", sectionId: "team", href: "/team" },
   { label: "About Us", sectionId: "about", href: "/about" },
 ];
 

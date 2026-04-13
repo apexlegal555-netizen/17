@@ -65,10 +65,62 @@ const CTASection = () => {
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/40 to-transparent" />
             
             <div className="relative z-10 h-full flex flex-col justify-end p-12 space-y-8">
               <div className="glass-card p-8 rounded-3xl border-white/10 backdrop-blur-xl">
+                <div className="space-y-5 pb-6 mb-6 border-b border-white/10">
+                  <a href="/" className="inline-block group">
+                    <img
+                      alt="ValuStrat logo"
+                      src="/ValuStratlogo.png"
+                      className="w-auto brightness-200 grayscale contrast-125 group-hover:brightness-100 group-hover:grayscale-0 transition-all duration-500 focus-visible:ring-2 focus-visible:ring-primary/70 rounded-full border-0 focus-visible:border-0 outline-none"
+                      style={{ height: "89px" }}
+                    />
+                  </a>
+
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-black text-white tracking-tight">Office Information</h3>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary/80">Address</p>
+                      <p className="text-slate-300 text-sm leading-relaxed font-medium">
+                        Protons Parkside Residency, APT B1 8-2-468/A /1<br />
+                        Road No 5 Banjara Hills, Banjara Hills<br />
+                        Hyderabad, Khairatabad, Telangana, India, 500034
+                      </p>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary/80">Phone</p>
+                        <p className="text-slate-300 text-sm font-medium">+914035866390</p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary/80">Email</p>
+                        <p className="text-slate-300 text-sm font-medium">valustratadvisory@gmail.com</p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary/80">Business Hours</p>
+                      <p className="text-slate-300 text-sm font-medium">Monday - Saturday: 9:00 AM - 6:00 PM</p>
+                      <p className="text-slate-300 text-sm font-medium">Sunday: Closed</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 pb-6 mb-6 border-b border-white/10">
+                  <h4 className="text-base font-black text-white">Why Choose ValuStrat?</h4>
+                  <ul className="space-y-2 text-slate-300 text-sm leading-relaxed">
+                    <li className="flex items-start gap-2"><span className="text-primary">•</span><span>Proven track record of successful strategic implementations</span></li>
+                    <li className="flex items-start gap-2"><span className="text-primary">•</span><span>Industry-leading expertise across multiple sectors</span></li>
+                    <li className="flex items-start gap-2"><span className="text-primary">•</span><span>Customized solutions tailored to your unique needs</span></li>
+                    <li className="flex items-start gap-2"><span className="text-primary">•</span><span>Collaborative approach with transparent communication</span></li>
+                  </ul>
+                </div>
+
                 <div className="flex items-center gap-4 mb-4">
                   <div className="p-2 bg-primary/20 rounded-lg">
                     <Users className="text-primary w-6 h-6" />
@@ -93,7 +145,7 @@ const CTASection = () => {
                   <Button 
                     asChild
                     variant="outline"
-                    className="rounded-full h-12 px-8 font-bold text-white border-white/20 hover:bg-white/10"
+                    className="rounded-full h-12 px-8 font-bold text-white bg-[#f07a1f] border-[#f07a1f] hover:bg-[#d96812] hover:border-[#d96812]"
                   >
                     <a href={`mailto:${siteConfig.careersEmail}`}>
                       OUR CULTURE

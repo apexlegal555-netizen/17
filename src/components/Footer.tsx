@@ -25,19 +25,8 @@ const Footer = () => {
                 }}
                 className="inline-block group"
               >
-                <img
-                  src="/ValuStratlogo.png"
-                  alt="ValuStrat logo"
-                  className="w-auto brightness-200 grayscale contrast-125 group-hover:brightness-100 group-hover:grayscale-0 transition-all duration-500 focus-visible:ring-2 focus-visible:ring-primary/70 rounded-full border-0 focus-visible:border-0 outline-none"
-                  style={{ height: "89px" }}
-                />
+                <img alt="ValuStrat logo" className="w-auto transition-all duration-500 group-hover:scale-105 group-active:scale-95 border-0 outline-none bg-transparent shadow-none" src="/ValuStratlogo.png" style={{height: '200px', border: '0px', background: 'transparent', boxShadow: 'none'}} />
               </a>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-lg font-medium">
-                Email: valustratadvisory@gmail.com
-              </p>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-lg font-medium">
-                Address: Protons Parkside Residency, APT B1 8-2-468/A /1, Road No 5 Banjara Hills, Banjara Hills, Hyderabad, Khairatabad, Telangana, India, 500034
-              </p>
             </div>
           </div>
 
@@ -95,7 +84,7 @@ const Footer = () => {
                     Email: valustratadvisory@gmail.com
                   </li>
                   <li className="text-sm font-bold text-slate-400 leading-relaxed">
-                    Address: Protons Parkside Residency, APT B1 8-2-468/A /1, Road No 5 Banjara Hills, Banjara Hills, Hyderabad, Khairatabad, Telangana, India, 500034
+                    Address: Protons Parkside Residency, APT B1 8-2-468/A /1, Road No 5 Banjara Hills, Hyderabad, Telangana, India, 500034
                   </li>
                 </ul>
               </div>

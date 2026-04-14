@@ -6,7 +6,6 @@ import ExpertiseSection from "@/components/ExpertiseSection";
 import FloTorchSection from "@/components/FloTorchSection";
 import TeamsSection from "@/components/TeamsSection";
 import ServicesSection from "@/components/ServicesSection";
-import CTASection from "@/components/CTASection";
 import { PageLayout } from "@/components/PageLayout";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { useSEO } from "@/hooks/useSEO";
@@ -80,12 +79,6 @@ const Index = () => {
       <section id="teams">
         <ScrollReveal variant="flip">
           <TeamsSection />
-        </ScrollReveal>
-      </section>
-
-      <section id="contact">
-        <ScrollReveal variant="blur">
-          <CTASection />
         </ScrollReveal>
       </section>
     </PageLayout>

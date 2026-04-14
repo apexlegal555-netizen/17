@@ -53,7 +53,7 @@ export const footerLinkGroups: Record<string, FooterLinkItem[]> = {
     { label: "About Our Team", href: "/about" },
     { label: "Global Careers", href: `mailto:${siteConfig.careersEmail}` },
     { label: "Our Services", sectionId: "services" },
-    { label: "Contact Us", sectionId: "contact" },
+    { label: "Contact Us", href: "/contact" },
   ],
 };
 

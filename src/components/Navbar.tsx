@@ -103,13 +103,13 @@ const Navbar = () => {
                 {isAboutUs && (
                   <div className="relative px-4 py-0 m-0 bg-transparent border-0 shadow-none rounded-none">
                     <a
-                      href="#contact"
+                      href="/contact"
                       className={`relative z-10 text-sm font-semibold transition-all duration-300 active:scale-95 px-2 py-1 focus:outline-none ${
                         hoveredLink === "Contact Us" ? "text-primary" : "text-muted-foreground"
                       }`}
                       onMouseEnter={() => setHoveredLink("Contact Us")}
                       onMouseLeave={() => setHoveredLink(null)}
-                      onClick={(e) => { e.preventDefault(); handleNavClick("contact"); }}
+                      onClick={(e) => { e.preventDefault(); navigateToRoute("/contact"); }}
                       tabIndex={0}
                     >
                       Contact Us
@@ -172,7 +172,7 @@ const Navbar = () => {
               >
                 <Button
                   size="xl"
-                  onClick={() => handleNavClick("contact")}
+                  onClick={() => navigateToRoute("/contact")}
                   className="rounded-full px-12 mt-4 bg-primary text-primary-foreground"
                 >
                   START A PROJECT

@@ -28,108 +28,134 @@ const FloTorchSection = () => {
   const scrollToSection = useSmoothScroll();
 
   return (
-    <section className="relative py-32 overflow-hidden" id="flotorch" aria-labelledby="flotorch-heading">
+    <section className="relative py-20 md:py-28 lg:py-32 overflow-hidden" id="services" role="region" aria-labelledby="services-heading">
       {/* Ambient background glows */}
       <div className="absolute top-0 left-1/4 w-125 h-125 bg-primary/5 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
       <div className="absolute bottom-0 right-1/4 w-100 h-100 bg-accent/5 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          className="grid lg:grid-cols-3 gap-10 xl:gap-14 items-start"
+          className="grid lg:grid-cols-2 gap-16 xl:gap-24 items-center"
           variants={stagger}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-100px" }}
         >
-          <motion.div className="lg:col-span-2" variants={fadeIn}>
-            <div className="grid lg:grid-cols-2 gap-20 items-center">
-              {/* Image Column — floating glass frame */}
-              <div className="relative">
-                {/* Outer glow ring */}
-                <div className="absolute -inset-4 bg-linear-to-br from-primary/10 via-transparent to-accent/10 rounded-[2.5rem] blur-2xl opacity-60 pointer-events-none" aria-hidden="true" />
+          {/* Image Column — floating glass frame */}
+          <motion.div className="relative order-2 lg:order-1" variants={fadeIn}>
+            {/* Outer glow ring */}
+            <div 
+              className="absolute -inset-4 bg-linear-to-br from-primary/20 via-transparent to-accent/20 rounded-[3rem] blur-3xl opacity-60 pointer-events-none" 
+              aria-hidden="true" 
+            />
 
-                <div className="relative glass-card rounded-4xl p-3 group">
-                  <div className="rounded-3xl overflow-hidden">
-                    <img
-                      src={flotorchImage}
-                      alt="ValuStrat legal services portfolio overview"
-                      loading="lazy"
-                      className="w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-
-                  {/* Floating badge */}
-                  <div className="absolute -bottom-5 -right-5 glass-card rounded-2xl px-5 py-3 flex items-center gap-3 shadow-2xl">
-                    <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-black uppercase tracking-widest text-foreground">Full-Spectrum Support</span>
-                  </div>
-                </div>
+            <div className="relative bg-white/5 border border-white/10 dark:bg-slate-900/40 dark:border-slate-800 backdrop-blur-2xl rounded-[2.5rem] p-3 md:p-4 shadow-2xl group">
+              <div className="absolute inset-0 bg-linear-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-[2.5rem] pointer-events-none" />
+              
+              <div className="rounded-[2rem] overflow-hidden relative">
+                <div className="absolute inset-0 bg-primary/10 mix-blend-overlay z-10 opacity-40 group-hover:opacity-0 transition-opacity duration-700" />
+                <img
+                  src={flotorchImage}
+                  alt="ValuStrat legal services portfolio overview"
+                  width="1920"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-cover transform transition-transform duration-1000 group-hover:scale-[1.03] group-hover:rotate-1"
+                />
               </div>
 
-              {/* Content Column */}
-              <div className="space-y-8">
-                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase border border-primary/20 backdrop-blur-sm">
-                  <span className="w-2 h-2 bg-primary rounded-full animate-ping" />
-                  Our Services
+              {/* Floating badge */}
+              <motion.div 
+                className="absolute -bottom-6 -right-4 lg:-bottom-8 lg:-right-8 bg-background/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl p-4 lg:p-5 flex items-center gap-4 z-20"
+                initial={{ y: 20, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.5, type: "spring", stiffness: 100 }}
+              >
+                <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <div className="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)] animate-pulse" />
                 </div>
-
-                <h2 id="flotorch-heading" className="text-4xl md:text-5xl font-black tracking-tighter leading-[1.1]">
-                  Comprehensive <br />
-                  <span className="text-primary italic">Service Portfolio</span>
-                </h2>
-
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
-                  We offer specialized legal services across 30+ sectors, delivering in-depth expertise and tailored solutions for every industry need. From regulatory compliance and contract drafting to litigation, policy advisory, and sector-specific transactions, our comprehensive portfolio ensures complete legal support.
-                </p>
-
-                <p className="text-base text-muted-foreground leading-relaxed max-w-lg">
-                  With 30+ service categories, 500+ successfully completed projects, and 98% client satisfaction, we bring proven excellence to every engagement.
-                </p>
-
-                {/* Feature checklist */}
-                <ul className="space-y-4">
-                  {features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-4 group/item">
-                      <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center mt-0.5 shrink-0 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300">
-                        <Check className="w-4 h-4 text-primary group-hover/item:text-white transition-colors" />
-                      </div>
-                      <span className="text-sm font-medium text-foreground/80 group-hover/item:text-foreground transition-colors leading-relaxed">
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTA */}
-                <Button
-                  onClick={() => scrollToSection("contact")}
-                  className="rounded-full h-14 px-10 font-bold text-base group"
-                >
-                  Share Your Needs
-                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-
-                {/* Inline Stats */}
-                <div className="grid grid-cols-3 gap-6 pt-8 border-t border-border/50">
-                  {stats.map((stat) => (
-                    <div key={stat.label} className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        {/* Icon removed */}
-                        <span className="text-2xl font-black text-foreground tracking-tighter">
-                          {stat.value}
-                        </span>
-                      </div>
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
+                <div>
+                  <div className="text-[10px] lg:text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Status</div>
+                  <div className="font-bold text-sm lg:text-base text-foreground leading-none">Full-Spectrum Support</div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 
-          {/* ...existing code... */}
+          {/* Content Column */}
+          <motion.div className="space-y-10 min-w-0 order-1 lg:order-2" variants={fadeIn}>
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-black tracking-widest uppercase border border-primary/20 backdrop-blur-sm shadow-sm group">
+                <span className="w-2 h-2 bg-primary rounded-full relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                Our Services
+              </div>
+
+              <h2 id="services-heading" className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-[1.1]">
+                Comprehensive <br />
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-accent italic">
+                  Service Portfolio
+                </span>
+              </h2>
+
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
+                We offer specialized legal services across 30+ sectors, delivering in-depth expertise and tailored solutions for every industry need. From regulatory compliance to litigation and policy advisory, our comprehensive portfolio ensures complete legal support.
+              </p>
+            </div>
+
+            {/* Feature checklist */}
+            <ul className="space-y-5">
+              {features.map((feature, i) => (
+                <motion.li 
+                  key={i} 
+                  className="flex items-start gap-4 group/item"
+                  variants={fadeIn}
+                >
+                  <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mt-0.5 shrink-0 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300 shadow-sm">
+                    <Check className="w-4 h-4 text-primary group-hover/item:text-white transition-colors" />
+                  </div>
+                  <span className="text-base font-medium text-foreground/80 group-hover/item:text-foreground transition-colors leading-relaxed">
+                    {feature}
+                  </span>
+                </motion.li>
+              ))}
+            </ul>
+
+            {/* Interactive Stats & CTA Row */}
+            <div className="pt-8 border-t border-border/50">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 mb-10">
+                {stats.map((stat, i) => (
+                  <motion.div 
+                    key={stat.label} 
+                    className="space-y-2 group cursor-default"
+                    whileHover={{ y: -2 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <stat.icon className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" />
+                    </div>
+                    <span className="text-3xl font-black text-foreground tracking-tighter block group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-primary group-hover:to-accent transition-all duration-300">
+                      {stat.value}
+                    </span>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground/80 transition-colors">
+                      {stat.label}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              <Button
+                onClick={() => scrollToSection("contact")}
+                className="w-full sm:w-auto rounded-full h-14 px-10 font-bold text-base group bg-primary hover:bg-primary/95 text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-1"
+              >
+                Share Your Needs
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
+              </Button>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

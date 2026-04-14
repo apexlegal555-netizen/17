@@ -31,7 +31,7 @@ const statBgColor: Record<string, string> = {
  * magnetic micro-interactions for an ultra-premium feel.
  */
 const HeroSection = () => {
-  const { navigateToSection } = useSectionNavigation();
+  const { navigateToRoute } = useSectionNavigation();
   const { ref, x, y } = useMagnetic(0.35, 120);
 
   // Use springs for organic-feeling magnetic pull
@@ -71,12 +71,7 @@ const HeroSection = () => {
             <h1 id="hero-heading" className="fluid-h1 hero-title max-w-2xl text-foreground">
               <span className="relative inline-block">{heroContent.title}</span>{" "}
               <span className="mt-2 inline-block sm:mt-0 sm:ml-2 align-middle">
-                <img
-                  src={siteConfig.logoPath}
-                  alt={heroContent.titleHighlight}
-                  className="w-auto"
-                  style={{ height: "155px" }}
-                />
+                <span className="text-[#0d2f63]">Valu</span><span className="text-[#f07a1f]">Strat</span>
               </span>
             </h1>
 
@@ -91,7 +86,7 @@ const HeroSection = () => {
             >
               <Button
                 size="xl"
-                onClick={() => navigateToSection("contact")}
+                onClick={() => navigateToRoute("/contact")}
                 className="group h-14 rounded-full px-8 text-sm font-black tracking-[0.18em] bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-2xl shadow-[#f07a1f]/25 transition-all duration-500 hover:shadow-[#d96812]/40"
               >
                 {heroContent.cta}

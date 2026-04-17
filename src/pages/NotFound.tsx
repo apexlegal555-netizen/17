@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
 import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageLayout } from "@/components/PageLayout";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { pageMetadata } from "@/data/site";
 import { useSEO } from "@/hooks/useSEO";
 

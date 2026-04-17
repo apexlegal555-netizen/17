@@ -70,6 +70,9 @@ const Navbar = () => {
           <img
             src={siteConfig.logoPath}
             alt={`${siteConfig.name} logo`}
+            width="250"
+            height="89"
+            decoding="async"
             className="w-auto transition-all duration-500 group-hover:scale-105 group-active:scale-95 border-0 outline-none bg-transparent shadow-none"
             style={{ height: '89px', border: 0, background: 'transparent', boxShadow: 'none' }}
           />

@@ -1,4 +1,4 @@
-import { PageLayout } from "@/components/PageLayout";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { pageMetadata } from "@/data/site";
 import { useSEO } from "@/hooks/useSEO";
 

@@ -15,7 +15,7 @@ const testimonials = [
     name: "Gaurav",
     role: "Chief Product Officer",
     company: "BrightReturn",
-    text: "Implementing FloTorch's capabilities has enhanced AI experimentation, indexing, and retrieval. The focus on open-source experimentation and scalable production enables us to deliver efficient, compliant AI solutions.",
+    text: "Partnering with ValuStrat transformed our legal operations. Their expertise across regulatory compliance and sector-specific transactions delivered efficient, compliant solutions that exceeded our expectations.",
     color: "from-blue-500 to-cyan-400"
   },
   {

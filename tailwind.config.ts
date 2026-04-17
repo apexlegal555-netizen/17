@@ -135,6 +135,12 @@ export default {
         "glow-breathe": "glow-breathe 4s ease-in-out infinite",
         "scale-breathe": "scale-breathe 5s ease-in-out infinite",
       },
+      zIndex: {
+        "55": "55",
+        "60": "60",
+        "9999": "9999",
+        "99999": "99999",
+      },
       backdropBlur: {
         xs: "2px",
         "3xl": "64px",

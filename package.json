@@ -11,14 +11,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "sitemap": "node generate-sitemap.mjs",
+    "build:prod": "npm run sitemap && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -b --pretty false",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

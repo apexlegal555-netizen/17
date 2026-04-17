@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { ContactForm } from "@/components/ContactForm";
+import { ContactForm } from "@/components/features/ContactForm";
 
 describe("ContactForm", () => {
   it("renders all form fields", () => {

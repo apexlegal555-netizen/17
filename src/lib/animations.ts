@@ -1,7 +1,6 @@
 import type { Variants, Transition } from "framer-motion";
 
 const easeOut: Transition["ease"] = [0, 0, 0.2, 1];
-const easeSpring: Transition["ease"] = [0.34, 1.56, 0.64, 1];
 
 // ═══════════════════════════════════════════
 // Standard Motion Variants
@@ -149,66 +148,6 @@ export const slideBlurUp: Variants = {
     },
   },
 };
-
-/** Stagger with more delay for larger grids */
-export const staggerWide: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.2 },
-  },
-};
-
-/** Stagger fast for rapid sequential reveals */
-export const staggerFast: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-/** Hover 3D tilt effect for cards */
-export const tilt3D = {
-  rest: {
-    rotateX: 0,
-    rotateY: 0,
-    scale: 1,
-    transition: { duration: 0.4, ease: easeSpring },
-  },
-  hover: {
-    rotateX: -3,
-    rotateY: 3,
-    scale: 1.02,
-    transition: { duration: 0.3, ease: easeSpring },
-  },
-};
-
-/** Page-level transition (for route animations) */
-export const pageTransition: Variants = {
-  initial: {
-    opacity: 0,
-    y: 20,
-    filter: "blur(8px)",
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.5,
-      ease: easeOut,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -10,
-    filter: "blur(4px)",
-    transition: {
-      duration: 0.3,
-      ease: easeOut,
-    },
-  },
-};
-
 
 // ═══════════════════════════════════════════
 // Reduced Motion Variants

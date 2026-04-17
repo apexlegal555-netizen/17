@@ -5,9 +5,8 @@ import { fadeIn, stagger } from "@/lib/animations";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { heroContent } from "@/data/content";
-import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/button";
-import { OptimizedVideo } from "@/components/OptimizedVideo";
+import { OptimizedVideo } from "@/components/shared/OptimizedVideo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 /** Map stat color tokens to Tailwind class strings */
@@ -71,7 +70,7 @@ const HeroSection = () => {
             <h1 id="hero-heading" className="fluid-h1 hero-title max-w-2xl text-foreground">
               <span className="relative inline-block">{heroContent.title}</span>{" "}
               <span className="mt-2 inline-block sm:mt-0 sm:ml-2 align-middle">
-                <span className="text-[#0d2f63]">Valu</span><span className="text-[#f07a1f]">Strat</span>
+                <span className="text-[#162444]">Valu</span><span className="text-[#f07a1f]">Strat</span>
               </span>
             </h1>
 

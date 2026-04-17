@@ -9,7 +9,6 @@ import "./index.css";
  */
 window.addEventListener("error", (event) => {
   console.error("[Global] Uncaught error:", event.error);
-  // TODO: Send to error reporting service (e.g., Sentry, LogRocket)
 });
 
 /**
@@ -17,7 +16,6 @@ window.addEventListener("error", (event) => {
  */
 window.addEventListener("unhandledrejection", (event) => {
   console.error("[Global] Unhandled promise rejection:", event.reason);
-  // TODO: Send to error reporting service
 });
 
 const rootElement = document.getElementById("root");

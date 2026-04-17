@@ -45,9 +45,9 @@ test.describe("ValuStrat Homepage", () => {
     ).toBeVisible();
   });
 
-  test("displays FloTorch section", async ({ page }) => {
+  test("displays Solutions section", async ({ page }) => {
     await expect(
-      page.getByRole("heading", { name: /FloTorch/i })
+      page.getByRole("heading", { name: /Solutions/i })
     ).toBeVisible();
   });
 

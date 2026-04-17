@@ -88,7 +88,7 @@ const ServicesSection = () => {
             variants={fadeIn}
             className="text-4xl md:text-5xl font-black tracking-tighter mb-4"
           >
-            Sector <span className="text-primary italic">Coverage</span>
+            Service <span className="text-primary italic">Coverage</span>
           </motion.h2>
 
           <motion.p
@@ -96,7 +96,7 @@ const ServicesSection = () => {
             className="text-lg text-muted-foreground max-w-2xl leading-relaxed"
           >
             Finance, Health &amp; Family, Education, and Public &amp; Governance
-            are among the sectors where we deliver specialized legal support.
+            are among the domains where we deliver specialized legal support.
           </motion.p>
         </motion.div>
 
@@ -116,7 +116,10 @@ const ServicesSection = () => {
                 <img
                   src={servicesImage}
                   alt="Technology services — cloud and data engineering"
+                  width="800"
+                  height="1200"
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-130 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>

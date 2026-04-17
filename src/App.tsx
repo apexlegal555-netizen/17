@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
 import { Suspense, lazy } from "react";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { env } from "@/lib/env";
@@ -10,7 +10,6 @@ import { siteConfig } from "@/data/site";
 const Index = lazy(() => import("./pages/Index.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Expertise = lazy(() => import("./pages/Expertise.tsx"));
-const Sectors = lazy(() => import("./pages/Sectors.tsx"));
 const Services = lazy(() => import("./pages/Services.tsx"));
 const Team = lazy(() => import("./pages/Team.tsx"));
 const About = lazy(() => import("./pages/About.tsx"));
@@ -31,6 +30,9 @@ const PageLoader = () => (
       <img
         src={siteConfig.logoPath}
         alt={`${siteConfig.name} logo`}
+        width="150"
+        height="48"
+        decoding="async"
         className="relative h-12 w-auto opacity-80 animate-pulse focus-visible:ring-2 focus-visible:ring-primary/70 rounded-full"
       />
     </div>
@@ -63,7 +65,6 @@ const App = () => {
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/expertise" element={<Expertise />} />
-              <Route path="/sectors" element={<Sectors />} />
               <Route path="/services" element={<Services />} />
               <Route path="/team" element={<Team />} />
               <Route path="/about" element={<About />} />

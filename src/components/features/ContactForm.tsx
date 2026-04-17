@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { env } from "@/lib/env";
+import { trackEvent } from "@/hooks/useAnalytics";
 import {
   Form,
   FormControl,
@@ -87,6 +88,9 @@ export function ContactForm() {
     setIsSubmitting(true);
     try {
       await submitContactMessage(data);
+      trackEvent("contact_form_submit", {
+        company: data.company || "unknown",
+      });
       setIsSubmitted(true);
       form.reset();
       toast({

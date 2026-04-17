@@ -1,3 +1,5 @@
+import { env } from "@/lib/env";
+
 export interface SeoMetadata {
   title: string;
   description: string;
@@ -19,7 +21,7 @@ export type FooterLinkItem =
 
 export const siteConfig = {
   name: "ValuStrat",
-  baseUrl: "https://valustrat.com",
+  baseUrl: env.baseUrl,
   logoPath: "/ValuStratlogo.png",
   defaultOgImage: "/ValuStratlogo.png",
   contactEmail: "contact@valustrat.com",
@@ -29,7 +31,6 @@ export const siteConfig = {
 export const primaryNavLinks: NavLink[] = [
   { label: "Home", sectionId: "home" },
   { label: "Expertise", sectionId: "expertise", href: "/expertise" },
-  { label: "Sectors", sectionId: "sectors", href: "/sectors" },
   { label: "Services", sectionId: "services", href: "/services" },
   { label: "Team", sectionId: "team", href: "/team" },
   { label: "About Us", sectionId: "about", href: "/about" },
@@ -44,7 +45,7 @@ export const footerLinkGroups: Record<string, FooterLinkItem[]> = {
     { label: "Agentic Workflows", sectionId: "capabilities" },
   ],
   Platforms: [
-    { label: "FloTorch Node", sectionId: "flotorch" },
+    { label: "Solutions", sectionId: "solutions" },
     { label: "Case Studies", sectionId: "case-studies" },
     { label: "Our Clients", sectionId: "clients" },
     { label: "Testimonials", sectionId: "testimonials" },
@@ -69,12 +70,6 @@ export const pageMetadata = {
     description:
       "Explore ValuStrat's expertise in production AI platforms, applied machine learning, MLOps, and enterprise AI infrastructure.",
     canonicalPath: "/expertise",
-  },
-  sectors: {
-    title: "Sectors",
-    description:
-      "See how ValuStrat designs AI solutions for healthcare, finance, retail, manufacturing, logistics, education, and other enterprise sectors.",
-    canonicalPath: "/sectors",
   },
   services: {
     title: "Services",

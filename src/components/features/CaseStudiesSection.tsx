@@ -18,7 +18,7 @@ const caseStudies = [
     category: "Professional Services Technology",
     title: "Generative AI Knowledge Platform",
     description:
-      "Implemented a RAG-based AI agent using FloTorch on AWS. Built a unified knowledge base from 23 regulatory sources with real-time monitoring.",
+      "Developed a comprehensive legal knowledge management system integrating 23+ regulatory frameworks with real-time compliance monitoring and automated policy updates.",
     impact:
       "Reduced research time by 75%, saving firms over $3,750 daily, with 90% adoption within three months.",
     color: "from-slate-800 to-slate-900",

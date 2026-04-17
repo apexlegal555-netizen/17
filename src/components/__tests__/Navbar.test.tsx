@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 
 const renderWithRouter = (component: React.ReactElement) => {
   return render(<BrowserRouter>{component}</BrowserRouter>);
@@ -23,9 +23,9 @@ describe("Navbar", () => {
     expect(screen.getAllByText("About Us").length).toBeGreaterThan(0);
   });
 
-  it("renders the Contact Us CTA button", () => {
+  it("renders the Contact Us CTA link", () => {
     renderWithRouter(<Navbar />);
-    expect(screen.getByRole("button", { name: /contact us/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /contact us/i })).toBeInTheDocument();
   });
 
   it("opens mobile menu when hamburger button is clicked", async () => {

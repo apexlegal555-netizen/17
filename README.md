@@ -111,7 +111,7 @@ The build artifacts will be stored in the `dist/` directory.
 
 1. **Hero Section** - Animated introduction with video background
 2. **Capabilities** - Core AI capabilities showcase
-3. **FloTorch** - Enterprise AI Gateway product section
+3. **Solutions** - Legal services solutions showcase section
 4. **Clients** - Animated client logo marquee
 5. **Testimonials** - Client testimonial carousel
 6. **Case Studies** - Success stories carousel

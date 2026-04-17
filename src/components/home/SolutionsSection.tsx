@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
 import { Check, ArrowRight, Zap, BarChart3, Layers } from "lucide-react";
-import flotorchImage from "@/assets/flotorch-screen.jpg";
+import solutionsImage from "@/assets/solutions-showcase.jpg";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Button } from "@/components/ui/button";
 
 const features = [
-  "We offer specialized legal services across 30+ sectors with tailored solutions for every industry need.",
-  "From compliance and contracts to litigation, policy advisory, and sector-specific transactions, we deliver end-to-end legal support.",
-  "Whether it is Agriculture & Cooperation, Defence, Energy & Power, Healthcare, Finance & Banking, Environment, IT & Communications, or any other sector, we bring deep domain expertise.",
+  "We offer specialized legal services across 30+ service categories with tailored solutions for every industry need.",
+  "From compliance and contracts to litigation, policy advisory, and industry-specific transactions, we deliver end-to-end legal support.",
+  "Whether it is Agriculture & Cooperation, Defence, Energy & Power, Healthcare, Finance & Banking, Environment, IT & Communications, or any other domain, we bring deep domain expertise.",
   "Do not see your specific requirement listed? Share your needs with us and we will craft a customized legal solution that fits perfectly.",
 ];
 
@@ -19,12 +19,12 @@ const stats = [
 ];
 
 /**
- * FloTorchSection
+ * SolutionsSection
  *
  * Premium product showcase with a floating glassmorphism image frame,
  * ambient glow effects, and staggered scroll-triggered animations.
  */
-const FloTorchSection = () => {
+const SolutionsSection = () => {
   const scrollToSection = useSmoothScroll();
 
   return (
@@ -55,7 +55,7 @@ const FloTorchSection = () => {
               <div className="rounded-[2rem] overflow-hidden relative">
                 <div className="absolute inset-0 bg-primary/10 mix-blend-overlay z-10 opacity-40 group-hover:opacity-0 transition-opacity duration-700" />
                 <img
-                  src={flotorchImage}
+                  src={solutionsImage}
                   alt="ValuStrat legal services portfolio overview"
                   width="1920"
                   height="1280"
@@ -102,7 +102,7 @@ const FloTorchSection = () => {
               </h2>
 
               <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-                We offer specialized legal services across 30+ sectors, delivering in-depth expertise and tailored solutions for every industry need. From regulatory compliance to litigation and policy advisory, our comprehensive portfolio ensures complete legal support.
+                We offer specialized legal services across 30+ service categories, delivering in-depth expertise and tailored solutions for every industry need. From regulatory compliance to litigation and policy advisory, our comprehensive portfolio ensures complete legal support.
               </p>
             </div>
 
@@ -127,7 +127,7 @@ const FloTorchSection = () => {
             {/* Interactive Stats & CTA Row */}
             <div className="pt-8 border-t border-border/50">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 mb-10">
-                {stats.map((stat, i) => (
+                {stats.map((stat) => (
                   <motion.div 
                     key={stat.label} 
                     className="space-y-2 group cursor-default"
@@ -162,4 +162,4 @@ const FloTorchSection = () => {
   );
 };
 
-export default FloTorchSection;
+export default SolutionsSection;

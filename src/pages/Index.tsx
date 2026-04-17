@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import HeroSection from "@/components/HeroSection";
-import CapabilitiesSection from "@/components/CapabilitiesSection";
-import ExpertiseSection from "@/components/ExpertiseSection";
-import FloTorchSection from "@/components/FloTorchSection";
-import TeamsSection from "@/components/TeamsSection";
-import ServicesSection from "@/components/ServicesSection";
-import { PageLayout } from "@/components/PageLayout";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import HeroSection from "@/components/home/HeroSection";
+import CapabilitiesSection from "@/components/home/CapabilitiesSection";
+import ExpertiseSection from "@/components/home/ExpertiseSection";
+import SolutionsSection from "@/components/home/SolutionsSection";
+import TeamsSection from "@/components/home/TeamsSection";
+import ServicesSection from "@/components/home/ServicesSection";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { useSEO } from "@/hooks/useSEO";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import type { HomeScrollState } from "@/hooks/useSectionNavigation";
@@ -64,9 +64,9 @@ const Index = () => {
       </section>
 
       {/* Feature Sections */}
-      <section id="flotorch">
+      <section id="solutions">
         <ScrollReveal variant="flip">
-          <FloTorchSection />
+          <SolutionsSection />
         </ScrollReveal>
       </section>
 

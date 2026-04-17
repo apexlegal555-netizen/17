@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
 import { Target, ShieldCheck, Lightbulb, Handshake } from "lucide-react";
-import { PageLayout } from "@/components/PageLayout";
-import ParallaxSection from "@/components/ParallaxSection";
+import { PageLayout } from "@/components/layout/PageLayout";
+import ParallaxSection from "@/components/shared/ParallaxSection";
 import { pageMetadata, siteConfig } from "@/data/site";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -116,6 +116,9 @@ export default function AboutPage() {
                   className="glass-card p-8 rounded-3xl group hover:border-primary/30 transition-all duration-500"
                 >
                   <div className="flex gap-6 items-start">
+                    <div className="p-3 bg-primary/10 text-primary rounded-xl shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <v.icon className="w-6 h-6" aria-hidden="true" />
+                    </div>
                     <div>
                       <h4 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{v.title}</h4>
                       <p className="text-muted-foreground leading-relaxed">{v.desc}</p>

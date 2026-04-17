@@ -71,8 +71,8 @@ export default defineConfig(({ mode }) => {
           },
         },
       },
-      // Enable source maps for production debugging (disable if bundle size is critical)
-      sourcemap: false,
+      // Enable source maps for production debugging (useful with Vercel Error Tracking / Sentry)
+      sourcemap: true,
       // Minify with esbuild (default, fastest)
       minify: "esbuild",
     },

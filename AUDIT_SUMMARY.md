@@ -97,7 +97,7 @@ A comprehensive audit and refinement of the ValuStrat AI Engineering Platform co
 - `Navbar.tsx`
 - `HeroSection.tsx`
 - `CapabilitiesSection.tsx`
-- `FloTorchSection.tsx`
+- `SolutionsSection.tsx`
 - `CaseStudiesSection.tsx`
 - `ServicesSection.tsx`
 - `TestimonialsSection.tsx`

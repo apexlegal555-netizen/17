@@ -31,7 +31,7 @@ export default function ExpertiseSection() {
             className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-8 border border-primary/20 backdrop-blur-sm"
           >
             <Building2 className="w-3 h-3" />
-            30+ Specialized Sectors
+            Comprehensive Legal Services
           </motion.div>
           
           <motion.h2 
@@ -52,13 +52,13 @@ export default function ExpertiseSection() {
             className="text-lg text-muted-foreground max-w-5xl mx-auto leading-relaxed space-y-4"
           >
             <p>
-              We deliver comprehensive legal expertise across all government sectors and industries with unmatched professionalism and precision. Our team provides specialized solutions tailored to the unique regulatory and compliance needs of each domain.
+              We deliver comprehensive legal expertise across all government domains and industries with unmatched professionalism and precision. Our team provides specialized solutions tailored to the unique regulatory and compliance needs of each domain.
             </p>
             <p>
-              With 30+ sectors, 100% coverage, and 24/7 support, we ensure reliable legal assistance whenever you need it.
+              With 30+ service categories, 100% coverage, and 24/7 support, we ensure reliable legal assistance whenever you need it.
             </p>
             <p>
-              From Agriculture &amp; Cooperation to Youth Affairs &amp; Sports - including Defence, Energy, Finance, Environment, Health, IT, and more - we cover every major sector with deep domain knowledge.
+              From Agriculture &amp; Cooperation to Youth Affairs &amp; Sports - including Defence, Energy, Finance, Environment, Health, IT, and more - we cover every major domain with deep industry knowledge.
             </p>
             <p>
               Don&apos;t see your industry listed? We work across all verticals. Share your domain with us, and we&apos;ll design a customized legal solution that fits perfectly.
@@ -75,7 +75,7 @@ export default function ExpertiseSection() {
           className="grid grid-cols-3 gap-6 max-w-2xl mx-auto mb-16"
         >
           {[
-            { value: "30+", label: "Sectors" },
+            { value: "30+", label: "Services" },
             { value: "100%", label: "Coverage" },
             { value: "24/7", label: "Support" },
           ].map((stat) => (
@@ -113,9 +113,9 @@ export default function ExpertiseSection() {
             <Button
               onClick={() => navigateToSection("contact")}
               size="lg"
-              className="relative z-10 rounded-full h-14 px-10 font-bold text-base bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-xl shadow-[#f07a1f]/25 hover:shadow-[#d96812]/40 transition-all gap-2 group"
+              className="relative z-10 rounded-full h-14 px-10 font-bold text-base bg-[#f07a1f] hover:bg-[#d96812] text-white shadow-xl shadow-[#f07a1f]/25 hover:shadow-[d96812]/40 transition-all gap-2 group"
             >
-              Discuss Your Sector
+              Discuss Your Requirements
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>

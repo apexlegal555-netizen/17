@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { fadeIn, stagger } from "@/lib/animations";
 import { Users } from "lucide-react";
-import { PageLayout } from "@/components/PageLayout";
-import ParallaxSection from "@/components/ParallaxSection";
+import { PageLayout } from "@/components/layout/PageLayout";
+import ParallaxSection from "@/components/shared/ParallaxSection";
 import { pageMetadata } from "@/data/site";
 import { teamMembers } from "@/data/team";
 import { useSEO } from "@/hooks/useSEO";
